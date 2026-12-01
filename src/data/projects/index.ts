@@ -1,4 +1,4 @@
-import { aiProcurementCatalogStudy } from "./ai-procurement-catalog";
+import { storeSetupProcurementStudy } from "./store-setup-procurement";
 import { xcelMasterclassesStudy } from "./xcel-masterclasses";
 import { xcelCtaButtonTestStudy } from "./xcel-cta-button-test";
 import { healthqRehabMarketingSetupStudy } from "./healthq-rehab-marketing-setup";
@@ -8,7 +8,7 @@ import type { CaseStudy } from "./types";
 
 export * from "./types";
 export {
-  aiProcurementCatalogStudy,
+  storeSetupProcurementStudy,
   xcelMasterclassesStudy,
   xcelCtaButtonTestStudy,
   healthqRehabMarketingSetupStudy,
@@ -17,8 +17,17 @@ export {
 };
 
 export const FLAGSHIP_CASE_STUDIES: CaseStudy[] = [
-  aiProcurementCatalogStudy,
+  storeSetupProcurementStudy,
   xcelMasterclassesStudy,
+  healthqRehabMarketingSetupStudy,
+  platformReliabilityStudy,
+  tynkerAppRedesignStudy,
+];
+
+export const ALL_CASE_STUDIES: CaseStudy[] = [
+  storeSetupProcurementStudy,
+  xcelMasterclassesStudy,
+  xcelCtaButtonTestStudy,
   healthqRehabMarketingSetupStudy,
   platformReliabilityStudy,
   tynkerAppRedesignStudy,

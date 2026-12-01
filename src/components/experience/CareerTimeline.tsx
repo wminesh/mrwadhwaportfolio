@@ -27,17 +27,24 @@ interface CareerTimelineProps {
 export function CareerTimeline({
   events = CAREER_TIMELINE_EVENTS,
 }: CareerTimelineProps) {
-  const { setStrokeHighlight, pulseStroke } = useSvgFollowScroll();
+  const {
+    setStrokeHighlight,
+    pulseStroke,
+    getBeaconClientY,
+    subscribeBeaconY,
+  } = useSvgFollowScroll();
   const trackRef = useRef<HTMLDivElement>(null);
+  const spineRef = useRef<HTMLDivElement>(null);
   const beamRef = useRef<HTMLDivElement>(null);
   const cometRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(
     () => {
       const track = trackRef.current;
+      const spine = spineRef.current;
       const beam = beamRef.current;
       const comet = cometRef.current;
-      if (!track || !beam || !comet) return;
+      if (!track || !spine || !beam || !comet) return;
 
       const majorBlocks = gsap.utils.toArray<HTMLElement>(
         "[data-major-block]",
@@ -62,13 +69,13 @@ export function CareerTimeline({
         beam.style.height = pct;
         comet.style.top = pct;
 
-        const trackRect = track.getBoundingClientRect();
-        const cometY = trackRect.height * clamped;
+        const spineRect = spine.getBoundingClientRect();
+        const cometClientY = spineRect.top + spineRect.height * clamped;
 
         majorNodes.forEach((node, idx) => {
           const r = node.getBoundingClientRect();
-          const nodeY = r.top - trackRect.top + r.height * 0.5;
-          const reached = cometY >= nodeY - 10 || idx === 0;
+          const nodeClientY = r.top + r.height * 0.5;
+          const reached = cometClientY >= nodeClientY - 6;
           node.dataset.reached = reached ? "true" : "false";
           const block = majorBlocks[idx];
           if (block) {
@@ -78,8 +85,8 @@ export function CareerTimeline({
 
         minorRows.forEach((row) => {
           const r = row.getBoundingClientRect();
-          const rowY = r.top - trackRect.top + r.height * 0.5;
-          const reached = cometY >= rowY - 12;
+          const rowClientY = r.top + r.height * 0.5;
+          const reached = cometClientY >= rowClientY - 8;
           const wasReached = row.dataset.reached === "true";
           if (reached !== wasReached) {
             row.dataset.reached = reached ? "true" : "false";
@@ -90,41 +97,64 @@ export function CareerTimeline({
         });
       };
 
+      const syncToBeaconOrViewport = (beaconClientY?: number | null) => {
+        const spineRect = spine.getBoundingClientRect();
+        const height = Math.max(spineRect.height, 1);
+        const resolvedY =
+          beaconClientY ?? getBeaconClientY() ?? window.innerHeight * 0.55;
+        const progress = (resolvedY - spineRect.top) / height;
+        syncAtProgress(progress);
+      };
+
       if (prefersReducedMotion) {
         syncAtProgress(1);
         return;
       }
 
-      syncAtProgress(0.02);
+      syncToBeaconOrViewport();
+
+      const unsubscribeBeacon = subscribeBeaconY((clientY) => {
+        syncToBeaconOrViewport(clientY);
+      });
 
       const trigger = ScrollTrigger.create({
         trigger: track,
-        start: "top 68%",
-        end: "bottom 38%",
+        start: "top bottom",
+        end: "bottom top",
         scrub: true,
         invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          syncAtProgress(self.progress);
+        onUpdate: () => {
+          syncToBeaconOrViewport();
         },
       });
 
       const onResize = () => {
-        syncAtProgress(trigger.progress);
+        syncToBeaconOrViewport();
       };
       window.addEventListener("resize", onResize);
 
       return () => {
+        unsubscribeBeacon();
         window.removeEventListener("resize", onResize);
         trigger.kill();
       };
     },
-    { scope: trackRef, dependencies: [events.length] }
+    {
+      scope: trackRef,
+      dependencies: [
+        events.length,
+        getBeaconClientY,
+        pulseStroke,
+        subscribeBeaconY,
+      ],
+    }
   );
 
   return (
     <div ref={trackRef} className="relative py-2">
       {/* Continuous Left Spine Track + Scrubbed Copper Beam + Comet Circle */}
       <div
+        ref={spineRef}
         aria-hidden="true"
         className="pointer-events-none absolute top-3 bottom-3 left-[13px] w-[2px] bg-hairline sm:left-[15px]"
       >
@@ -144,24 +174,24 @@ export function CareerTimeline({
       </div>
 
       <div className="space-y-8">
-        {events.map((major, majorIdx) => (
+        {events.map((major) => (
           <div key={major.id} className="space-y-4">
             {/* MAJOR EVENT (Job / Origin Credential) */}
             <div
               data-major-block
-              data-reached={majorIdx === 0 ? "true" : "false"}
-              className="group/major relative grid grid-cols-1 gap-4 pl-10 transition-opacity duration-300 data-[reached=false]:opacity-45 data-[reached=true]:opacity-100 sm:pl-12 lg:grid-cols-12 lg:gap-8"
+              data-reached="false"
+              className="group/major relative grid grid-cols-1 gap-4 pl-10 transition-all duration-300 ease-out data-[reached=false]:pointer-events-none data-[reached=false]:translate-y-2 data-[reached=false]:opacity-0 data-[reached=true]:pointer-events-auto data-[reached=true]:translate-y-0 data-[reached=true]:opacity-100 sm:pl-12 lg:grid-cols-12 lg:gap-6 motion-reduce:translate-y-0 motion-reduce:opacity-100"
             >
               {/* Major Spine Node */}
               <span
                 data-major-node
-                data-reached={majorIdx === 0 ? "true" : "false"}
+                data-reached="false"
                 aria-hidden="true"
                 className="absolute top-2 left-[7px] h-3.5 w-3.5 rounded-full border-2 border-hairline bg-canvas transition-colors duration-200 data-[reached=true]:border-signal data-[reached=true]:bg-signal sm:left-[9px]"
               />
 
               {/* Sticky Left Chapter Anchor */}
-              <div className="lg:col-span-4">
+              <div className="lg:col-span-3">
                 <div className="lg:sticky lg:top-24">
                   <span className="inline-block border border-signal/40 bg-signal/10 px-2 py-0.5 font-mono text-[10px] tracking-widest text-signal uppercase">
                     {major.badge ?? "MAJOR · JOB"}
@@ -180,7 +210,7 @@ export function CareerTimeline({
               </div>
 
               {/* 1-Column Summary Card on the Right */}
-              <div className="lg:col-span-8">
+              <div className="lg:col-span-9">
                 <div
                   onPointerEnter={() => setStrokeHighlight(true)}
                   onPointerLeave={() => setStrokeHighlight(false)}
@@ -233,7 +263,7 @@ export function CareerTimeline({
                       data-reached="false"
                       onPointerEnter={() => setStrokeHighlight(true)}
                       onPointerLeave={() => setStrokeHighlight(false)}
-                      className="group/minor relative grid grid-cols-1 items-center gap-2 pl-10 transition-all duration-300 ease-out data-[reached=false]:pointer-events-none data-[reached=false]:-translate-x-2 data-[reached=false]:opacity-0 data-[reached=true]:pointer-events-auto data-[reached=true]:translate-x-0 data-[reached=true]:opacity-100 sm:pl-12 lg:grid-cols-12 lg:gap-8"
+                      className="group/minor relative grid grid-cols-1 items-center gap-2 pl-10 transition-all duration-300 ease-out data-[reached=false]:pointer-events-none data-[reached=false]:-translate-x-2 data-[reached=false]:opacity-0 data-[reached=true]:pointer-events-auto data-[reached=true]:translate-x-0 data-[reached=true]:opacity-100 sm:pl-12 lg:grid-cols-12 lg:gap-6"
                     >
                       {/* Minor Spine Tick + Dot (only visible once reached) */}
                       <span
@@ -246,14 +276,14 @@ export function CareerTimeline({
                       />
 
                       {/* Left Minor Event Badge */}
-                      <div className="lg:col-span-4">
+                      <div className="lg:col-span-3">
                         <span className="font-mono text-[11px] tracking-widest text-signal uppercase">
                           [{minor.badge}]
                         </span>
                       </div>
 
                       {/* Right 1-Column Minor Event Card */}
-                      <div className="lg:col-span-8">
+                      <div className="lg:col-span-9">
                         {minor.href ? (
                           <Link
                             href={minor.href}

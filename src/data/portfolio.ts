@@ -5,7 +5,7 @@ export interface ProofMetric {
   id: string;
   value: string;
   label: string;
-  scope: "ACTUAL" | "PROD" | "ANNUAL" | "VERIFIED";
+  scope?: "ACTUAL" | "PROD" | "ANNUAL" | "VERIFIED";
   href: string;
   counter: {
     prefix?: string;
@@ -40,33 +40,106 @@ export interface EducationItem {
   period: string;
 }
 
+export interface AboutMeRow {
+  id: string;
+  tone: "dim" | "bright";
+  direction: -1 | 1;
+  initialOffsetPct: number;
+  words: string[];
+}
+
+export interface AboutMeData {
+  label: string;
+  rows: AboutMeRow[];
+  resolvedIntro: string;
+  card: {
+    heading: string;
+    bio: string[];
+    facts: { label: string; value: string }[];
+  };
+}
+
 export const SITE_META = {
   name: "Minesh Wadhwa",
+  wordmark: "MINESH WADHWA",
   role: "Senior Product Manager",
   location: "Bangalore, India",
   email: "w.minesh@gmail.com",
   phone: "+91 9035 199 024",
-  heroEyebrow: "SENIOR PRODUCT MANAGER · BANGALORE",
-  heroHeadline:
-    "Human equivalent of a feedback form for fixing friction (ffs).",
+  heroEyebrow:
+    "human equivalent of a feedback form for fixing friction.",
+  heroHeadline: "Minesh Wadhwa",
   heroHook:
     "Design eye with a builder's bias. Friend first.",
 };
 
+export const ABOUT_ME_DATA: AboutMeData = {
+  label: "About Me",
+  rows: [
+    {
+      id: "row-strategy",
+      tone: "dim",
+      direction: -1,
+      initialOffsetPct: -12,
+      words: ["product", "strategy", "roadmaps", "discovery"],
+    },
+    {
+      id: "row-systems",
+      tone: "dim",
+      direction: 1,
+      initialOffsetPct: -28,
+      words: ["systems", "telemetry", "pipelines", "scale"],
+    },
+    {
+      id: "row-friction",
+      tone: "bright",
+      direction: -1,
+      initialOffsetPct: -18,
+      words: ["friction", "feedback", "users", "outcomes"],
+    },
+    {
+      id: "row-craft",
+      tone: "dim",
+      direction: 1,
+      initialOffsetPct: -32,
+      words: ["engineering", "design", "experiences", "craft"],
+    },
+    {
+      id: "row-reliability",
+      tone: "dim",
+      direction: -1,
+      initialOffsetPct: -14,
+      words: ["reliability", "growth", "experiments", "velocity"],
+    },
+  ],
+  resolvedIntro: "Minesh Wadhwa",
+  card: {
+    heading: "Senior Product Manager. Builder at heart.",
+    bio: [
+      "I’m a product thinker, curious experimenter and lifelong learner, drawn to understanding what makes things work.",
+      "At work, I build technology products that improve business outcomes. Outside it, I experiment with gardening and cooking, seek unfamiliar experiences, and enjoy lively conversations, spontaneous discoveries, and shared laughter. Talk to me if life interests you.",
+    ],
+    facts: [
+      { label: "ROLE", value: "Senior Product Manager" },
+      { label: "FOCUS", value: "Reliability, AI Ops & Growth" },
+      { label: "LOCATION", value: "Bangalore, India" },
+      { label: "CURRENT", value: "Lowe's India & IIM-B" },
+    ],
+  },
+};
+
 export const PROOF_METRICS: ProofMetric[] = [
   {
-    id: "ai-procurement",
+    id: "store-setup-procurement",
     value: "20% faster",
     label: "Store-setup procurement at Lowe's",
-    scope: "PROD",
-    href: "/work/ai-procurement-catalog",
+    href: "/work/store-setup-procurement",
     counter: { target: 20, suffix: "% faster" },
   },
   {
     id: "xcel-masterclasses",
     value: "2.5L+ SQLs",
     label: "Byju's Xcel (15%+ app push CTR)",
-    scope: "ACTUAL",
     href: "/work/xcel-masterclasses",
     counter: { target: 2.5, decimals: 1, suffix: "L+ SQLs" },
   },
@@ -74,7 +147,6 @@ export const PROOF_METRICS: ProofMetric[] = [
     id: "healthq-rehab",
     value: "+35% traffic",
     label: "HealthQ organic & +50% social lift",
-    scope: "ACTUAL",
     href: "/work/healthq-rehab-marketing-setup",
     counter: { prefix: "+", target: 35, suffix: "% traffic" },
   },
@@ -82,7 +154,6 @@ export const PROOF_METRICS: ProofMetric[] = [
     id: "platform-reliability",
     value: "~$10M / yr",
     label: "Saved at 99.99% reliability",
-    scope: "ANNUAL",
     href: "/work/platform-reliability",
     counter: { prefix: "~$", target: 10, suffix: "M / yr" },
   },

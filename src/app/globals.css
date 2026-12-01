@@ -50,3 +50,48 @@ body {
   color: var(--ink-primary);
   font-family: var(--font-plus-jakarta), system-ui, sans-serif;
 }
+
+/* Halftone / Dot-Matrix Theme — scoped strictly to data-style="halftone" */
+html[data-style="halftone"] {
+  --bg-canvas: #f2f2ed;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #fafaf7;
+  --border-hairline: #141414;
+  --ink-primary: #141414;
+  --ink-secondary: #454540;
+  --ink-muted: #575750;
+  --accent-signal: #b83507;
+  --accent-signal-dim: rgba(184, 53, 7, 0.1);
+  color-scheme: light;
+}
+
+html[data-style="halftone"] body,
+html[data-style="halftone"] .min-h-screen.bg-canvas {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(#c5c5bc 1.05px, transparent 1.05px);
+  background-size: 24px 24px;
+}
+
+html[data-style="halftone"] [data-brand-link]:hover [data-brand-pixel],
+html[data-style="halftone"] [data-brand-link]:focus-visible [data-brand-pixel] {
+  opacity: 1;
+}
+
+html[data-style="halftone"] [data-proof-cell]:hover a,
+html[data-style="halftone"] [data-proof-cell]:focus-within a {
+  background-image: radial-gradient(#d8d8cf 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+@keyframes amoeba-wobble {
+  0%,
+  100% {
+    border-radius: 46% 54% 58% 42% / 54% 44% 56% 46%;
+  }
+  33% {
+    border-radius: 58% 42% 44% 56% / 44% 58% 42% 56%;
+  }
+  66% {
+    border-radius: 40% 60% 52% 48% / 60% 40% 54% 46%;
+  }
+}

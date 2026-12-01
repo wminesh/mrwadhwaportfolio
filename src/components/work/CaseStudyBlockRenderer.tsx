@@ -25,6 +25,46 @@ function BlockHeading({ children }: { children?: string }) {
   );
 }
 
+const MARKDOWN_LINK_RE = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+
+/**
+ * Renders inline markdown links `[label](https://...)` inside table cells as
+ * accessible external links while leaving plain text untouched.
+ */
+function renderCellWithLinks(cell: string) {
+  if (!cell.includes("](")) return cell;
+
+  const nodes: React.ReactNode[] = [];
+  let lastIndex = 0;
+
+  for (const match of cell.matchAll(MARKDOWN_LINK_RE)) {
+    const matchIndex = match.index ?? 0;
+    if (matchIndex > lastIndex) {
+      nodes.push(cell.slice(lastIndex, matchIndex));
+    }
+    const [, label, href] = match;
+    nodes.push(
+      <a
+        key={`${matchIndex}-${href}`}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1 font-medium text-signal underline decoration-signal/70 underline-offset-4 transition-colors hover:text-ink-primary hover:decoration-ink-primary"
+      >
+        <span>{label}</span>
+        <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+      </a>
+    );
+    lastIndex = matchIndex + match[0].length;
+  }
+
+  if (lastIndex < cell.length) {
+    nodes.push(cell.slice(lastIndex));
+  }
+
+  return nodes.length > 0 ? nodes : cell;
+}
+
 function AbSwitcherBlock({
   block,
 }: {
@@ -435,7 +475,7 @@ export function CaseStudyBlockRenderer({
                                   : "text-ink-secondary"
                             }`}
                           >
-                            {cell}
+                            {renderCellWithLinks(cell)}
                           </td>
                         ))}
                       </tr>

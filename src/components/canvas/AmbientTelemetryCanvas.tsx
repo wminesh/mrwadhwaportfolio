@@ -72,10 +72,10 @@ export function AmbientTelemetryCanvas({
     renderer.setSize(initialWidth, initialHeight);
     container.appendChild(renderer.domElement);
 
-    const cols = 52;
-    const rows = 32;
+    const cols = 84;
+    const rows = 54;
     const count = cols * rows;
-    const spacing = 0.42;
+    const spacing = 0.48;
 
     const baseX = new Float32Array(count);
     const baseZ = new Float32Array(count);

@@ -44,34 +44,34 @@ export const CAREER_TIMELINE_EVENTS: TimelineMajorEvent[] = [
     company: "Lowe's India",
     role: "Senior Product Manager",
     location: "Bangalore",
-    headlineMetrics: "~$10M/yr saved · 99.99% reliability · -20% cycle time",
+    headlineMetrics: "Lower costs · Reliable platforms · Faster procurement",
     summary:
-      "Cut order cancellations via automated recovery and standardized incident handling while holding enterprise platforms at 99.99% reliability.",
+      "Made incident handling consistent and kept company-wide platforms highly reliable.",
     minorEvents: [
       {
         id: "iimb-egmp",
         badge: "EDUCATION · 2025–2026",
         title:
-          "Started Executive General Management Program at IIM Bangalore (ongoing)",
+          "Completed IIM Bangalore's Executive General Management Program",
         detail:
           "Executive general management curriculum alongside Senior PM role at Lowe's India.",
         meta: "IIM Bangalore",
       },
       {
-        id: "lowes-ai-catalog",
-        badge: "LAUNCH · AI Catalog",
+        id: "lowes-store-setup-procurement",
+        badge: "LAUNCH · Store Setup",
         title:
-          "Launched AI-driven Store Procurement Catalog (-20% cycle time)",
+          "Standardized store-type planning cut procurement cycles 20%",
         detail:
-          "Replaced manual catalog lookups across enterprise store setup teams with AI-assisted procurement.",
+          "Replaced manual spreadsheet planning with store-type hardware templates, senior-engineer overrides, and Excel compatibility.",
         meta: "Infra & Ops BU",
-        href: "/work/ai-procurement-catalog",
+        href: "/work/store-setup-procurement",
       },
       {
         id: "lowes-atom",
         badge: "DELIVERED · ATOM",
         title:
-          "Delivered ATOM — Enterprise Asset Lifecycle platform ($2M/yr saved)",
+          "ATOM, an asset management platform, cut yearly costs",
         detail:
           "Connected operations, finance, and infrastructure workflows to deliver $2M in annual cost savings.",
         meta: "Infra & Ops BU",
@@ -94,7 +94,7 @@ export const CAREER_TIMELINE_EVENTS: TimelineMajorEvent[] = [
     company: "Hype Marketing & Product Services",
     role: "Founder",
     location: "Bangalore",
-    headlineMetrics: "+50% social · 4.5+ rating · 80%+ completion",
+    headlineMetrics: "Social growth · Well-received courses",
     summary:
       "Built growth, lifecycle, and digital learning programs across Upraised, Programming Hub, Gradiant, and Acadecraft.",
     minorEvents: [
@@ -102,16 +102,16 @@ export const CAREER_TIMELINE_EVENTS: TimelineMajorEvent[] = [
         id: "hype-upraised-gradiant",
         badge: "DELIVERED · Growth",
         title:
-          "Upraised (+50% social, +30% traffic) & Gradiant (30% open rate, 20% CTR)",
+          "Grew Upraised's reach and ran Gradiant's email campaigns",
         detail:
-          "Shipped new-offering content strategy for Upraised and lifecycle email campaigns for Gradiant.",
+          "Planned content for Upraised's new offerings and stage-based emails for Gradiant.",
         meta: "Client Mandates",
       },
       {
         id: "hype-courses",
         badge: "LAUNCH · Learning",
         title:
-          "Programming Hub (4.5+ / 5 rating) & Acadecraft (80%+ completion)",
+          "Programming Hub earned high ratings; Acadecraft, high completion",
         detail:
           "Built and marketed digital coding courses and structured learning programs.",
         meta: "EdTech Clients",
@@ -125,7 +125,7 @@ export const CAREER_TIMELINE_EVENTS: TimelineMajorEvent[] = [
     company: "HealthQ Rehab",
     role: "Head of Marketing",
     location: "Bangalore",
-    headlineMetrics: "+35% organic traffic · +50% social lift · +20% brand",
+    headlineMetrics: "More organic traffic · Social and brand growth",
     summary:
       "Revamped SEO and content strategy while building targeted acquisition and messaging retention loops.",
     minorEvents: [
@@ -142,31 +142,31 @@ export const CAREER_TIMELINE_EVENTS: TimelineMajorEvent[] = [
     ],
   },
   {
-    id: "byjus-spm",
+    id: "byjus",
     badge: "MAJOR · JOB",
-    period: "Jul 2020 – Apr 2023",
-    company: "Byju's · Product Development",
+    period: "Jun 2015 – Apr 2023",
+    company: "Byju's",
     role: "Senior Product Manager",
     location: "Bangalore",
-    headlineMetrics: "250,000+ SQLs · +35% lead CVR · 12 prototypes",
+    headlineMetrics: "More qualified leads · Better conversion · New product lines",
     summary:
-      "Led top-of-funnel masterclass qualification and cross-product learning experiences across Byju's Xcel, Tynker, Whitehat Jr., and Aakash-Byjus.",
+      "Led top-of-funnel masterclass qualification and cross-product learning experiences across Byju's Xcel, Tynker, Whitehat Jr., and Aakash-Byjus, after prototyping K-12 and Exam Prep modules from scratch.",
     minorEvents: [
       {
         id: "byjus-tynker-whj",
         badge: "LAUNCH · Tynker & WHJ",
         title:
-          "Redesigned Tynker app (+5% completion) & Whitehat Jr. live classes (-15% training time)",
+          "Repackaged Tynker drove Whitehat Jr. upsells",
         detail:
-          "Added assessments and DIY projects on Tynker; shipped Interactive Learning Experiences inside live coding classes.",
+          "Byju's-style videos lifted Tynker completion. Packaged as self-paced support for Whitehat Jr., it also brought new leads.",
         meta: "Tynker & Whitehat Jr.",
         href: "/work/tynker-app-redesign",
       },
       {
         id: "byjus-prototypes",
-        badge: "SHIPPED · 12 Prototypes",
+        badge: "SHIPPED · Prototypes",
         title:
-          "Shipped 12 cross-product prototypes across Aakash-Byjus, Tynker & Whitehat Jr.",
+          "Shipped prototypes across acquired products",
         detail:
           "Tested unified learning workflows and engagement mechanics across acquired product lines.",
         meta: "Cross-Product",
@@ -175,9 +175,9 @@ export const CAREER_TIMELINE_EVENTS: TimelineMajorEvent[] = [
         id: "byjus-xcel-start",
         badge: "START · Byju's Xcel",
         title:
-          "Started Byju's Xcel Masterclasses (250,000+ unique SQLs across 24 episodes)",
+          "Xcel masterclasses became a source of qualified leads",
         detail:
-          "Scaled fortnightly gated live shows to 400K registrations per episode with >7% ad button conversion and 15%+ push CTR.",
+          "Scaled fortnightly, sign-up-only live shows to a large audience.",
         meta: "Xcel Funnel",
         href: "/work/xcel-masterclasses",
       },
@@ -185,36 +185,23 @@ export const CAREER_TIMELINE_EVENTS: TimelineMajorEvent[] = [
         id: "uci-cert",
         badge: "CERTIFICATION · 2020",
         title:
-          "UC Irvine — Project Planning, Budgeting & Risk Management (Oct – Dec 2020)",
+          "Completed UC Irvine's project planning and risk specialization",
         detail:
-          "Completed specialization in project scope, charters, scheduling, and risk management.",
+          "Oct–Dec 2020: scope, charters, scheduling, budgeting and risk.",
         meta: "UC Irvine",
       },
       {
         id: "social-impact",
         badge: "IMPACT · Community",
         title:
-          "The Open Door Foundation (RTC Girls Home) & Education for All (Byju's)",
+          "Taught through The Open Door Foundation and Education for All",
         detail:
-          "Taught students at RTC Girls Home in Bangalore and volunteered for Byju's initiative aiming to train 10M kids by 2025.",
+          "Taught at RTC Girls Home, Bangalore. Volunteered in Byju's drive to teach more children.",
         meta: "Social Impact",
       },
-    ],
-  },
-  {
-    id: "byjus-early",
-    badge: "MAJOR · JOB",
-    period: "Jun 2015 – Jun 2020",
-    company: "Byju's · Content & Product",
-    role: "Multiple Roles",
-    location: "Bangalore",
-    headlineMetrics: "0 → 1 product lines · Exam Prep & BTLA",
-    summary:
-      "Prototyped interactive science and maths learning experiences plus the Social Studies product line across Byju's Exam Prep and BTLA.",
-    minorEvents: [
       {
         id: "byjus-social-studies",
-        badge: "LAUNCH · 0 → 1 Modules",
+        badge: "LAUNCH · New Modules",
         title:
           "Launched Social Studies product line & BTLA Science / Commerce modules",
         detail:

@@ -63,6 +63,7 @@ export function CaseStudySpineClient({
 
   useEffect(() => {
     const ids = beats.map((b) => slugifyBeat(b.beat));
+    setActiveId((prev) => (ids.includes(prev) ? prev : (ids[0] ?? "")));
     const elements = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -113,6 +114,33 @@ export function CaseStudySpineClient({
     steps.findIndex((step) => step.id === activeId)
   );
   const hoveredStep = hoveredIdx !== null ? steps[hoveredIdx] : null;
+
+  if (mode === "tldr") {
+    const hasPlaceholder = steps.some(
+      (step) => step.status !== "verified" && !step.tldr
+    );
+    const tldrParagraphs = steps
+      .filter((step) => step.tldr || step.status === "verified")
+      .map((step) => step.tldr ?? step.content);
+
+    return (
+      <div className="mt-8">
+        <article className="border border-hairline bg-surface p-7">
+          {hasPlaceholder ? (
+            <div className="mb-4 flex justify-end">
+              <TagPill variant="muted">Lorem Ipsum Placeholder</TagPill>
+            </div>
+          ) : null}
+          <div className="max-w-prose space-y-4 text-base leading-relaxed text-ink-secondary">
+            {tldrParagraphs.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
+            {hasPlaceholder ? <p>{TLDR_PLACEHOLDER_COPY}</p> : null}
+          </div>
+        </article>
+      </div>
+    );
+  }
 
   return (
     <div className="mt-8">
@@ -238,20 +266,18 @@ export function CaseStudySpineClient({
               <span className="font-mono text-xs tracking-widest text-signal uppercase">
                 {step.beat}
               </span>
-              {step.status !== "verified" || (mode === "tldr" && !step.tldr) ? (
+              {step.status !== "verified" ? (
                 <TagPill variant="muted">Lorem Ipsum Placeholder</TagPill>
               ) : null}
             </div>
             <h2 className="font-display text-3xl tracking-wide text-ink-primary">
               {step.title}
             </h2>
-            {mode !== "tldr" && step.blocks?.length ? (
+            {step.blocks?.length ? (
               <CaseStudyBlockRenderer blocks={step.blocks} />
             ) : (
               <p className="mt-3 max-w-prose text-base leading-relaxed text-ink-secondary">
-                {mode === "tldr"
-                  ? (step.tldr ?? TLDR_PLACEHOLDER_COPY)
-                  : step.content}
+                {step.content}
               </p>
             )}
           </article>

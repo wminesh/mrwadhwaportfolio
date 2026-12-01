@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -7,6 +8,14 @@ import { MetricCell } from "@/components/ui/MetricCell";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TagPill } from "@/components/ui/TagPill";
 import { DESIGN_TOKENS, FLAGSHIP_CASE_STUDIES } from "@/data/portfolio";
+
+export const metadata: Metadata = {
+  title: "Design System",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function DesignSystemPage() {
   const sampleStudy = FLAGSHIP_CASE_STUDIES[0];

@@ -7,7 +7,7 @@ import { SITE_META } from "@/data/portfolio";
 export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-hairline bg-surface/60">
-      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-6 py-10 sm:flex-row sm:items-center">
+      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-6 pt-10 pb-24 sm:flex-row sm:items-center">
         <div>
           <p className="font-mono text-xs tracking-widest text-ink-primary uppercase">
             {SITE_META.name} · {SITE_META.role}
@@ -19,10 +19,10 @@ export function SiteFooter() {
 
         <div className="flex flex-wrap items-center gap-6 font-mono text-xs uppercase">
           <Link
-            href="/design-system"
+            href="/projects"
             className="text-ink-secondary transition-colors hover:text-signal"
           >
-            [Design System]
+            [Projects]
           </Link>
           <a
             href={`mailto:${SITE_META.email}`}

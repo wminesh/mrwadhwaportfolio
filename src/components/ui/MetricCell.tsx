@@ -30,7 +30,7 @@ export function MetricCell({
   const body = (
     <>
       <div className="flex items-start justify-between gap-2">
-        <p className="font-mono text-2xl font-medium tracking-tight tabular-nums text-signal sm:text-3xl">
+        <p className="whitespace-nowrap font-mono text-xl font-medium tracking-tight tabular-nums text-signal sm:text-2xl xl:text-[1.65rem]">
           {counter ? (
             <AnimatedCounter
               prefix={counter.prefix}
@@ -55,7 +55,7 @@ export function MetricCell({
     </>
   );
 
-  const baseClasses = `flex flex-col justify-between border-r border-b border-hairline bg-surface/80 backdrop-blur-sm p-6 transition-colors hover:bg-surface-hover ${className}`;
+  const baseClasses = `flex flex-col justify-between border-r border-b border-hairline bg-surface p-6 transition-colors hover:bg-surface-hover ${className}`;
 
   if (href) {
     return (

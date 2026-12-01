@@ -142,6 +142,7 @@ export interface CaseStudy {
   heroMetricLabel: string;
   job: CaseStudyJob;
   metrics: { label: string; scope?: string }[];
+  tldrBeats?: CaseStudyBeat[];
   beats: CaseStudyBeat[];
   evidenceGaps: string[];
 }

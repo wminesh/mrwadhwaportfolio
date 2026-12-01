@@ -5,6 +5,7 @@ import {
   Lora,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import { BlobTransitionProvider } from "@/components/providers/BlobTransitionProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import "./globals.css";
 
@@ -38,14 +39,26 @@ export const metadata: Metadata = {
   description: "Design eye with a builder's bias. Friend first.",
 };
 
+const STYLE_INIT_SCRIPT = `(function(){try{var s=window.localStorage.getItem("ui-style");document.documentElement.setAttribute("data-style",s==="halftone"?"halftone":"current");}catch(e){document.documentElement.setAttribute("data-style","current");}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-style="current"
+      suppressHydrationWarning
       className={`${bebasNeue.variable} ${plusJakarta.variable} ${lora.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          id="style-init"
+          dangerouslySetInnerHTML={{ __html: STYLE_INIT_SCRIPT }}
+        />
+      </head>
       <body className="min-h-full bg-canvas text-ink-primary selection:bg-signal selection:text-canvas">
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <SmoothScrollProvider>
+          <BlobTransitionProvider>{children}</BlobTransitionProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

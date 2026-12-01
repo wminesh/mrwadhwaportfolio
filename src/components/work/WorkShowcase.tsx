@@ -1,16 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { type CaseStudy, getCaseStudyHref } from "@/data/projects";
+import { useBlobTransition } from "@/components/providers/BlobTransitionProvider";
 import { useSvgFollowScroll } from "@/components/ui/SvgFollowScroll";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 interface WorkShowcaseProps {
   studies: CaseStudy[];
 }
-
-const pad = (n: number) => String(n).padStart(2, "0");
 
 const wrapIndex = (index: number, total: number) =>
   total > 0 ? ((index % total) + total) % total : 0;
@@ -19,8 +17,9 @@ const EDGE_FEATHER_MASK =
   "linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.18) 5%, black 18%, black 82%, rgba(0, 0, 0, 0.18) 95%, transparent 100%)";
 
 const TRAIL_LOBES = 8;
-const LATTICE_COLS = 10;
-const LATTICE_ROWS = 9;
+const LATTICE_COLS = 12;
+const LATTICE_ROWS = 11;
+const LATTICE_BLEED = 24;
 
 interface ArcCardItemProps {
   study: CaseStudy;
@@ -28,7 +27,12 @@ interface ArcCardItemProps {
   isCenter: boolean;
   strokeCoupled: boolean;
   registerCardRef: (index: number, el: HTMLDivElement | null) => void;
-  onCardClick: (index: number, study: CaseStudy, pointerType: string) => void;
+  onCardClick: (
+    index: number,
+    study: CaseStudy,
+    pointerType: string,
+    origin?: { x: number; y: number }
+  ) => void;
   onStepBy: (delta: number) => void;
   onHoverChange: (active: boolean) => void;
 }
@@ -106,16 +110,18 @@ function ArcCardItem({
       ctx.strokeStyle = "rgba(9, 10, 12, 0.20)";
       ctx.lineWidth = 1;
 
-      const cellW = width / (LATTICE_COLS - 1);
-      const cellH = height / (LATTICE_ROWS - 1);
+      const spanW = width + LATTICE_BLEED * 2;
+      const spanH = height + LATTICE_BLEED * 2;
+      const cellW = spanW / (LATTICE_COLS - 1);
+      const cellH = spanH / (LATTICE_ROWS - 1);
       const head = trail[0];
 
       const gridPts: { x: number; y: number }[][] = [];
       for (let r = 0; r < LATTICE_ROWS; r++) {
         const row: { x: number; y: number }[] = [];
         for (let c = 0; c < LATTICE_COLS; c++) {
-          const bx = c * cellW;
-          const by = r * cellH;
+          const bx = -LATTICE_BLEED + c * cellW;
+          const by = -LATTICE_BLEED + r * cellH;
           const dist = Math.hypot(bx - head.x, by - head.y);
           const lift = Math.max(0, 1 - dist / 125) * 8;
           const wave =
@@ -194,25 +200,50 @@ function ArcCardItem({
       lastX = trail[0].x;
       lastY = trail[0].y;
 
+      const elapsedSec = prefersReducedMotion ? 0 : (now - startTime) * 0.001;
+
       if (focused && !hovered) {
         layer.style.maskImage = "none";
         layer.style.webkitMaskImage = "none";
       } else {
         const baseRadius = 136 + speed * 1.15;
-        const gradients = trail
-          .map((pt, idx) => {
-            const taper = 0.46 + 0.54 * (1 - idx / TRAIL_LOBES);
-            const r = (baseRadius * taper * (0.35 + 0.65 * blobAlpha)).toFixed(
-              1
-            );
-            return `radial-gradient(${r}px circle at ${pt.x.toFixed(1)}px ${pt.y.toFixed(1)}px, rgba(0,0,0,1) 76%, rgba(0,0,0,0.55) 90%, transparent 100%)`;
-          })
-          .join(", ");
-        layer.style.maskImage = gradients;
-        layer.style.webkitMaskImage = gradients;
+        const head = trail[0];
+        // Build solid-edged amoebic cluster by orbiting 4 slow harmonic sub-lobes around the head + trail
+        const amoebaLobes = [0, 1, 2, 3].map((k) => {
+          const angle =
+            (k * Math.PI) / 2 +
+            elapsedSec * (k % 2 === 0 ? 0.85 : -0.65) +
+            k * 1.1;
+          const offsetR =
+            (14 + Math.sin(elapsedSec * 1.1 + k * 1.7) * 8) * blobAlpha;
+          const r = (
+            baseRadius *
+            (0.88 + Math.cos(elapsedSec * 0.9 + k * 2.1) * 0.1) *
+            (0.35 + 0.65 * blobAlpha)
+          ).toFixed(1);
+          const lx = (head.x + Math.cos(angle) * offsetR).toFixed(1);
+          const ly = (head.y + Math.sin(angle) * offsetR).toFixed(1);
+          return `radial-gradient(${r}px circle at ${lx}px ${ly}px, rgba(0,0,0,1) 98.5%, transparent 100%)`;
+        });
+
+        const trailGradients = trail.map((pt, idx) => {
+          const taper = 0.46 + 0.54 * (1 - idx / TRAIL_LOBES);
+          const wave = 1 + Math.sin(elapsedSec * 0.95 + idx * 1.3) * 0.07;
+          const r = (
+            baseRadius *
+            taper *
+            wave *
+            (0.35 + 0.65 * blobAlpha)
+          ).toFixed(1);
+          return `radial-gradient(${r}px circle at ${pt.x.toFixed(1)}px ${pt.y.toFixed(1)}px, rgba(0,0,0,1) 98.5%, transparent 100%)`;
+        });
+
+        const combinedMask = [...amoebaLobes, ...trailGradients].join(", ");
+        layer.style.maskImage = combinedMask;
+        layer.style.webkitMaskImage = combinedMask;
       }
 
-      drawLattice(prefersReducedMotion ? 0 : (now - startTime) * 0.001);
+      drawLattice(elapsedSec);
 
       if (
         !prefersReducedMotion &&
@@ -352,12 +383,21 @@ function ArcCardItem({
       onPointerDown={(e) => {
         lastPointerTypeRef.current = e.pointerType || "mouse";
       }}
-      onClick={() => onCardClick(index, study, lastPointerTypeRef.current)}
+      onClick={(e) =>
+        onCardClick(index, study, lastPointerTypeRef.current, {
+          x: e.clientX,
+          y: e.clientY,
+        })
+      }
       onKeyDown={(e) => {
         lastPointerTypeRef.current = "keyboard";
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          onCardClick(index, study, "mouse");
+          const rect = e.currentTarget.getBoundingClientRect();
+          onCardClick(index, study, "mouse", {
+            x: rect.left + rect.width * 0.5,
+            y: rect.top + rect.height * 0.5,
+          });
         } else if (e.key === "ArrowRight") {
           e.preventDefault();
           onStepBy(1);
@@ -437,13 +477,12 @@ function ArcCardItem({
  * and couples card hover, drag, and cycling directly with SvgFollowScroll's live stroke.
  */
 export function WorkShowcase({ studies }: WorkShowcaseProps) {
-  const router = useRouter();
+  const { navigateWithBlob } = useBlobTransition();
   const { setStrokeHighlight, pulseStroke } = useSvgFollowScroll();
 
   const stageWrapRef = useRef<HTMLDivElement>(null);
   const arcRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const traceBarRef = useRef<HTMLSpanElement>(null);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -458,6 +497,8 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
     null
   );
   const wheelLockRef = useRef(0);
+  const lastScrollProgressRef = useRef<number | null>(null);
+  const scrollSettleTimerRef = useRef<number>(0);
 
   const count = studies.length;
 
@@ -657,9 +698,6 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
 
       if (prefersReducedMotion) {
         setStrokeCoupled(true);
-        if (traceBarRef.current) {
-          traceBarRef.current.style.transform = "scaleX(1)";
-        }
         return;
       }
 
@@ -671,7 +709,7 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: wrap,
-          start: "top 84%",
+          start: "top 98%",
           once: true,
         },
       });
@@ -681,35 +719,65 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
         {
           scrollTrigger: {
             trigger: wrap,
-            start: "top 75%",
-            end: "bottom 28%",
+            start: "top 118%",
+            end: "bottom 15%",
             scrub: true,
             onEnter: () => setStrokeCoupled(true),
             onLeave: () => setStrokeCoupled(false),
             onEnterBack: () => setStrokeCoupled(true),
             onLeaveBack: () => setStrokeCoupled(false),
             onUpdate: (self) => {
-              if (traceBarRef.current) {
-                traceBarRef.current.style.transform = `scaleX(${self.progress.toFixed(3)})`;
+              const prevProgress = lastScrollProgressRef.current;
+              lastScrollProgressRef.current = self.progress;
+
+              if (prevProgress === null || dragRef.current || count === 0) {
+                return;
               }
+
+              const deltaProgress = self.progress - prevProgress;
+              if (Math.abs(deltaProgress) < 0.0001) return;
+
+              const scrollSpan = Math.max(3.5, count * 0.85);
+              targetRef.current += deltaProgress * scrollSpan;
+
+              const nextMod = wrapIndex(Math.round(targetRef.current), count);
+              if (nextMod !== activeIndexRef.current) {
+                activeIndexRef.current = nextMod;
+                setActiveIndex(nextMod);
+                pulseStroke();
+              }
+
+              startAnimation();
             },
           },
         }
       );
+
+      return () => {
+        if (scrollSettleTimerRef.current) {
+          window.clearTimeout(scrollSettleTimerRef.current);
+          scrollSettleTimerRef.current = 0;
+        }
+      };
     },
-    { scope: stageWrapRef }
+    { scope: stageWrapRef, dependencies: [count, goToContinuous, pulseStroke, startAnimation] }
   );
 
   const openStudy = useCallback(
-    (study: CaseStudy) => {
+    (study: CaseStudy, origin?: { x: number; y: number }) => {
       pulseStroke();
-      router.push(getCaseStudyHref(study));
+      navigateWithBlob(getCaseStudyHref(study), origin);
     },
-    [pulseStroke, router]
+    [navigateWithBlob, pulseStroke]
   );
 
   const handleCardClick = useCallback(
-    (index: number, study: CaseStudy, pointerType: string) => {
+    (
+      index: number,
+      study: CaseStudy,
+      pointerType: string,
+      origin?: { x: number; y: number }
+    ) => {
       if (suppressClickRef.current) return;
 
       const isTouchDevice =
@@ -718,7 +786,7 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
           window.matchMedia("(hover: none)").matches);
 
       if (isTouchDevice || index === activeIndexRef.current) {
-        openStudy(study);
+        openStudy(study, origin);
       } else {
         stepToIndex(index);
       }
@@ -739,44 +807,20 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
 
   return (
     <div ref={stageWrapRef} className="relative">
-      {/* Subtle stroke-coupled telemetry bar showing active scroll pass through Work */}
-      <div className="mb-3 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-widest text-ink-muted uppercase">
-          <span
-            className={`inline-block h-2 w-2 rounded-full transition-colors duration-300 ${
-              strokeCoupled ? "bg-signal" : "bg-hairline"
-            }`}
-          />
-          <span>
-            {strokeCoupled
-              ? "Signal active · Hover card to X-ray · Click center to open"
-              : "Drag arc, hover card to X-ray, or click center to open"}
-          </span>
-        </div>
-
-        <span className="font-mono text-[11px] tracking-widest text-ink-muted tabular-nums uppercase">
-          [{pad(activeIndex + 1)} / {pad(count)}]
-        </span>
-      </div>
-
-      <div className="relative h-[2px] w-full bg-hairline/70">
-        <span
-          ref={traceBarRef}
-          aria-hidden="true"
-          className="absolute inset-y-0 left-0 w-full origin-left bg-signal"
-          style={{ transform: "scaleX(0)" }}
-        />
-      </div>
-
       {/* Infinite Curved Arc Stage with Feathered Extreme Horizontal Ends */}
       <div
         ref={arcRef}
         role="list"
         aria-label="Selected project cards"
         onPointerDown={(e) => {
+          if (scrollSettleTimerRef.current) {
+            window.clearTimeout(scrollSettleTimerRef.current);
+            scrollSettleTimerRef.current = 0;
+          }
+          targetRef.current = posRef.current;
           dragRef.current = {
             x: e.clientX,
-            startTarget: targetRef.current,
+            startTarget: posRef.current,
             moved: 0,
           };
         }}

@@ -19,11 +19,15 @@ const SVG_VIEWBOX_HEIGHT = 2319;
 interface SvgFollowScrollContextValue {
   setStrokeHighlight: (active: boolean) => void;
   pulseStroke: () => void;
+  getBeaconClientY: () => number | null;
+  subscribeBeaconY: (listener: (clientY: number) => void) => () => void;
 }
 
 const SvgFollowScrollContext = createContext<SvgFollowScrollContextValue>({
   setStrokeHighlight: () => {},
   pulseStroke: () => {},
+  getBeaconClientY: () => null,
+  subscribeBeaconY: () => () => {},
 });
 
 /**
@@ -68,6 +72,28 @@ export function SvgFollowScroll({
   const pathRef = useRef<SVGPathElement>(null);
   const auraRef = useRef<SVGPathElement>(null);
   const beaconRef = useRef<HTMLSpanElement>(null);
+  const beaconListenersRef = useRef<Set<(clientY: number) => void>>(new Set());
+
+  const getBeaconClientY = useCallback((): number | null => {
+    const beacon = beaconRef.current;
+    if (!beacon) return null;
+    const rect = beacon.getBoundingClientRect();
+    return rect.top + rect.height * 0.5;
+  }, []);
+
+  const subscribeBeaconY = useCallback(
+    (listener: (clientY: number) => void) => {
+      beaconListenersRef.current.add(listener);
+      const currentY = getBeaconClientY();
+      if (currentY !== null) {
+        listener(currentY);
+      }
+      return () => {
+        beaconListenersRef.current.delete(listener);
+      };
+    },
+    [getBeaconClientY]
+  );
 
   const setStrokeHighlight = useCallback(
     (active: boolean) => {
@@ -150,8 +176,13 @@ export function SvgFollowScroll({
   }, [glowOpacity, strokeWidth]);
 
   const contextValue = useMemo(
-    () => ({ setStrokeHighlight, pulseStroke }),
-    [setStrokeHighlight, pulseStroke]
+    () => ({
+      setStrokeHighlight,
+      pulseStroke,
+      getBeaconClientY,
+      subscribeBeaconY,
+    }),
+    [setStrokeHighlight, pulseStroke, getBeaconClientY, subscribeBeaconY]
   );
 
   useGSAP(
@@ -175,6 +206,12 @@ export function SvgFollowScroll({
         const pt = path.getPointAtLength(safeLength);
         beacon.style.left = `${(pt.x / SVG_VIEWBOX_WIDTH) * 100}%`;
         beacon.style.top = `${(pt.y / SVG_VIEWBOX_HEIGHT) * 100}%`;
+
+        if (beaconListenersRef.current.size > 0) {
+          const rect = beacon.getBoundingClientRect();
+          const clientY = rect.top + rect.height * 0.5;
+          beaconListenersRef.current.forEach((listener) => listener(clientY));
+        }
       };
 
       const prefersReducedMotion = window.matchMedia(

@@ -46,6 +46,8 @@ export function CaseStudyPageShell({ study }: CaseStudyPageShellProps) {
   }, [isFull]);
 
   const { prevStudy, nextStudy } = getAdjacentCaseStudies(study.slug);
+  const displayedBeats =
+    !isFull && study.tldrBeats?.length ? study.tldrBeats : study.beats;
 
   return (
     <div className="min-h-screen bg-canvas text-ink-primary">
@@ -67,18 +69,11 @@ export function CaseStudyPageShell({ study }: CaseStudyPageShellProps) {
           <h1 className="mt-3 font-display text-5xl leading-[0.96] tracking-wide sm:text-7xl">
             {study.title}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-secondary">
-            {study.hook}
-          </p>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
             {study.metrics.length > 0 ? (
               <div className="flex flex-wrap items-center gap-2">
                 {study.metrics.map((metric) => (
-                  <TagPill
-                    key={metric.label}
-                    variant="default"
-                    scope={metric.scope}
-                  >
+                  <TagPill key={metric.label} variant="default">
                     {metric.label}
                   </TagPill>
                 ))}
@@ -139,7 +134,7 @@ export function CaseStudyPageShell({ study }: CaseStudyPageShellProps) {
           </div>
         </header>
 
-        <CaseStudySpineClient beats={study.beats} mode={mode} />
+        <CaseStudySpineClient beats={displayedBeats} mode={mode} />
 
         <nav
           aria-label="Case study pagination"

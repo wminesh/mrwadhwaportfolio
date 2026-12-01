@@ -9,10 +9,11 @@ interface AnimatedCounterProps {
   decimals?: number;
   suffix?: string;
   fallbackText: string;
+  play?: boolean;
 }
 
 /**
- * GSAP ScrollTrigger numeric counter that animates from 0 to target on first viewport entry.
+ * GSAP numeric counter that animates from 0 to target on viewport entry (or when `play` becomes true).
  */
 export function AnimatedCounter({
   prefix = "",
@@ -20,8 +21,10 @@ export function AnimatedCounter({
   decimals = 0,
   suffix = "",
   fallbackText,
+  play,
 }: AnimatedCounterProps) {
   const numRef = useRef<HTMLSpanElement>(null);
+  const hasPlayedRef = useRef(false);
 
   useGSAP(
     () => {
@@ -37,15 +40,23 @@ export function AnimatedCounter({
         return;
       }
 
+      if (play === false) {
+        hasPlayedRef.current = false;
+        el.textContent = `${prefix}${(0).toFixed(decimals)}${suffix}`;
+        return;
+      }
+
+      if (play === true && hasPlayedRef.current) {
+        return;
+      }
+
       const counter = { val: 0 };
-      gsap.to(counter, {
+      const tweenConfig: gsap.TweenVars = {
         val: target,
-        duration: 1.15,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 90%",
-          once: true,
+        duration: 1.35,
+        ease: "power2.out",
+        onStart: () => {
+          hasPlayedRef.current = true;
         },
         onUpdate: () => {
           el.textContent = `${prefix}${counter.val.toFixed(decimals)}${suffix}`;
@@ -53,9 +64,22 @@ export function AnimatedCounter({
         onComplete: () => {
           el.textContent = fallbackText;
         },
-      });
+      };
+
+      if (play === undefined) {
+        tweenConfig.scrollTrigger = {
+          trigger: el,
+          start: "top 90%",
+          once: true,
+        };
+      }
+
+      gsap.to(counter, tweenConfig);
     },
-    { scope: numRef, dependencies: [target, decimals, prefix, suffix, fallbackText] }
+    {
+      scope: numRef,
+      dependencies: [target, decimals, prefix, suffix, fallbackText, play],
+    }
   );
 
   return <span ref={numRef}>{fallbackText}</span>;
