@@ -54,6 +54,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           id="style-init"
           dangerouslySetInnerHTML={{ __html: STYLE_INIT_SCRIPT }}
         />
+        <script
+          data-goatcounter="https://mineshwadhwa.goatcounter.com/count"
+          async
+          src="https://gc.zgo.at/count.js"
+        />
       </head>
       <body className="min-h-full bg-canvas text-ink-primary selection:bg-signal selection:text-canvas">
         <SmoothScrollProvider>
