@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { TagPill } from "@/components/ui/TagPill";
@@ -69,6 +69,32 @@ export function CaseStudyPageShell({ study }: CaseStudyPageShellProps) {
           <h1 className="mt-3 font-display text-5xl leading-[0.96] tracking-wide sm:text-7xl">
             {study.title}
           </h1>
+          {(study.liveUrl || study.repoUrl) ? (
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              {study.liveUrl ? (
+                <a
+                  href={study.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-signal bg-signal px-4 py-2 font-mono text-xs font-medium tracking-wider text-canvas uppercase transition-colors hover:bg-signal/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                >
+                  {study.liveLabel ?? "Visit Website"}
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              ) : null}
+              {study.repoUrl ? (
+                <a
+                  href={study.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-hairline bg-surface px-4 py-2 font-mono text-xs tracking-wider text-ink-secondary uppercase transition-colors hover:border-signal/60 hover:text-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                >
+                  GitHub Repo
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              ) : null}
+            </div>
+          ) : null}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
             {study.metrics.length > 0 ? (
               <div className="flex flex-wrap items-center gap-2">

@@ -35,7 +35,9 @@ export function ToolCard({ tool }: ToolCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
   const hasScreenshots = tool.screenshots.length > 0;
-  const primaryHref = tool.liveUrl ?? tool.repoUrl;
+  const externalHref = tool.liveUrl ?? tool.repoUrl;
+  const defaultHref = tool.briefHref ?? externalHref;
+  const opensInternally = Boolean(tool.briefHref);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = cardRef.current;
@@ -96,26 +98,45 @@ export function ToolCard({ tool }: ToolCardProps) {
             <span className="font-mono text-xs tracking-widest text-ink-muted uppercase">
               TOOL · {tool.eyebrow}
             </span>
-            <a
-              href={primaryHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${tool.title} in a new tab`}
-              className="text-ink-muted transition-transform duration-300 hover:translate-x-0.5 hover:-translate-y-0.5 hover:text-signal"
-            >
-              <ArrowUpRight className="h-4 w-4 shrink-0" />
-            </a>
+            {opensInternally ? (
+              <Link
+                href={defaultHref}
+                aria-label={`Open ${tool.title} brief`}
+                className="text-ink-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signal"
+              >
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
+              </Link>
+            ) : (
+              <a
+                href={defaultHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${tool.title} in a new tab`}
+                className="text-ink-muted transition-transform duration-300 hover:translate-x-0.5 hover:-translate-y-0.5 hover:text-signal"
+              >
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
+              </a>
+            )}
           </div>
 
           <h3 className="mt-5 font-display text-3xl leading-[1.02] tracking-wide text-ink-primary transition-colors group-hover:text-signal sm:text-4xl">
-            <a
-              href={primaryHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
-            >
-              {tool.title}
-            </a>
+            {opensInternally ? (
+              <Link
+                href={defaultHref}
+                className="after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
+              >
+                {tool.title}
+              </Link>
+            ) : (
+              <a
+                href={defaultHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
+              >
+                {tool.title}
+              </a>
+            )}
           </h3>
 
           <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-secondary">
@@ -131,13 +152,27 @@ export function ToolCard({ tool }: ToolCardProps) {
           </div>
         </div>
 
-        <div className="relative z-10 mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-hairline/70 pt-4">
+        <div className="relative z-20 mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-hairline/70 pt-4">
           <div className="flex flex-wrap items-center gap-2">
+            {opensInternally ? (
+              <Link
+                href={defaultHref}
+                className="inline-flex items-center gap-1.5 border border-signal/50 bg-signal/10 px-3 py-1.5 font-mono text-[11px] tracking-wider text-signal uppercase transition-colors hover:bg-signal hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                Read Brief
+              </Link>
+            ) : null}
+
             <a
-              href={primaryHref}
+              href={externalHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-signal/50 bg-signal/10 px-3 py-1.5 font-mono text-[11px] tracking-wider text-signal uppercase transition-colors hover:bg-signal hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 font-mono text-[11px] tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
+                opensInternally
+                  ? "border-hairline bg-surface text-ink-secondary hover:border-signal/60 hover:text-signal"
+                  : "border-signal/50 bg-signal/10 text-signal hover:bg-signal hover:text-canvas"
+              }`}
             >
               {tool.liveUrl ? "Launch Live" : "Open on GitHub"}
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -153,16 +188,6 @@ export function ToolCard({ tool }: ToolCardProps) {
                 GitHub
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
-            ) : null}
-
-            {tool.briefHref ? (
-              <Link
-                href={tool.briefHref}
-                className="inline-flex items-center gap-1.5 border border-hairline bg-surface px-3 py-1.5 font-mono text-[11px] tracking-wider text-ink-secondary uppercase transition-colors hover:border-signal/60 hover:text-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
-              >
-                <FileText className="h-3.5 w-3.5" />
-                Read Brief
-              </Link>
             ) : null}
           </div>
 
@@ -204,7 +229,7 @@ export function ToolCard({ tool }: ToolCardProps) {
 
               <div className="flex items-center gap-2">
                 <a
-                  href={primaryHref}
+                  href={externalHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hidden items-center gap-1.5 border border-signal/50 bg-signal/10 px-3 py-1.5 font-mono text-[11px] tracking-wider text-signal uppercase transition-colors hover:bg-signal hover:text-canvas sm:inline-flex"

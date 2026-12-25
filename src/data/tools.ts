@@ -28,6 +28,7 @@ export const PERSONAL_TOOLS: PersonalTool[] = [
       "Local-first PM second brain linking projects, meetings, decisions, tasks, and stakeholders in SQLite.",
     stack: ["Next.js", "React", "TypeScript", "SQLite"],
     repoUrl: "https://github.com/wminesh/Waltz",
+    liveUrl: "https://wminesh.github.io/Waltz/",
     briefHref: "/work/waltz",
     screenshots: [
       {

@@ -133,6 +133,9 @@ export interface CaseStudy {
   index: string;
   slug: string;
   href?: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  repoUrl?: string;
   category: CaseStudyCategory;
   tags: string[];
   eyebrow: string;

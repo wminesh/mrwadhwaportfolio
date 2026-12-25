@@ -3,6 +3,9 @@ import type { CaseStudy } from "./types";
 export const waltzStudy: CaseStudy = {
   index: "LAB",
   slug: "waltz",
+  liveUrl: "https://wminesh.github.io/Waltz/",
+  liveLabel: "Visit Waltz",
+  repoUrl: "https://github.com/wminesh/Waltz",
   category: "Product",
   tags: ["Personal Lab", "Local-First", "SQLite", "Next.js"],
   eyebrow: "Personal Lab · Local-First PM Workspace",
@@ -197,12 +200,12 @@ export const waltzStudy: CaseStudy = {
         },
         {
           type: "link-card",
-          badge: "OPEN SOURCE REPO",
-          title: "Explore Waltz on GitHub",
+          badge: "LIVE DEMO",
+          title: "Launch Waltz",
           summary:
-            "Clone the repository, inspect the SQLite entity schema, or run Waltz locally.",
-          href: "https://github.com/wminesh/Waltz",
-          ctaLabel: "Open on GitHub",
+            "Try the interactive local-first PM workspace in your browser, or inspect the source on GitHub.",
+          href: "https://wminesh.github.io/Waltz/",
+          ctaLabel: "Launch Live",
         },
       ],
     },
