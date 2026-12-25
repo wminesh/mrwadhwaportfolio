@@ -13,7 +13,7 @@ export interface PersonalTool {
   title: string;
   tagline: string;
   stack: string[];
-  repoUrl: string;
+  repoUrl?: string;
   liveUrl?: string;
   briefHref?: string;
   screenshots: PersonalToolScreenshot[];
@@ -104,5 +104,25 @@ export const PERSONAL_TOOLS: PersonalTool[] = [
         height: 800,
       },
     ],
+  },
+  {
+    slug: "strongme",
+    eyebrow: "LOCAL-FIRST WORKOUT PWA",
+    title: "StrongMe",
+    tagline:
+      "Local-first strength-training PWA for body-part recovery planning, mid-set logging, and optional Supabase sync.",
+    stack: ["React 19", "TypeScript", "Vite 6", "Supabase"],
+    briefHref: "/work/strongme",
+    screenshots: [],
+  },
+  {
+    slug: "trade-pixel",
+    eyebrow: "NSE SWING WORKSPACE",
+    title: "TradePixel",
+    tagline:
+      "Local-first NSE swing-trading scanner, chart study, walk-forward backtester, and Zerodha GTT workspace.",
+    stack: ["Python", "FastAPI", "SQLite", "Kite MCP"],
+    briefHref: "/work/trade-pixel",
+    screenshots: [],
   },
 ];

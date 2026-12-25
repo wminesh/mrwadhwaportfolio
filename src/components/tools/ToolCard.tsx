@@ -15,7 +15,7 @@ interface ToolCardProps {
  */
 export function ToolCard({ tool }: ToolCardProps) {
   const cardRef = useRef<HTMLAnchorElement>(null);
-  const href = tool.briefHref ?? tool.liveUrl ?? tool.repoUrl;
+  const href = tool.briefHref ?? tool.liveUrl ?? tool.repoUrl ?? "#";
 
   const handlePointerMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
     const el = cardRef.current;

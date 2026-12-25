@@ -131,12 +131,12 @@ export function CaseStudySpineClient({
               <TagPill variant="muted">Lorem Ipsum Placeholder</TagPill>
             </div>
           ) : null}
-          <div className="max-w-prose space-y-4 text-base leading-relaxed text-ink-secondary">
+          <ul className="max-w-prose list-disc space-y-3 pl-5 text-base leading-relaxed text-ink-secondary marker:text-signal">
             {tldrParagraphs.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
+              <li key={idx}>{paragraph}</li>
             ))}
-            {hasPlaceholder ? <p>{TLDR_PLACEHOLDER_COPY}</p> : null}
-          </div>
+            {hasPlaceholder ? <li>{TLDR_PLACEHOLDER_COPY}</li> : null}
+          </ul>
         </article>
       </div>
     );
