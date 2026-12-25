@@ -1,10 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { usePathname } from "next/navigation";
+import { Volume2, VolumeX } from "lucide-react";
+import { isEnabled, play, setEnabled, subscribeEnabled } from "@/lib/sound";
 
 type UiStyle = "current" | "halftone";
 
 const STORAGE_KEY = "ui-style";
+const TOOLTIP_SESSION_KEY = "ui-style-tip-seen";
 const SCROLL_KEYS = new Set([
   "ArrowUp",
   "ArrowDown",
@@ -44,20 +54,33 @@ function getServerStyle(): UiStyle {
   return "current";
 }
 
+function getServerSoundEnabled(): boolean {
+  return true;
+}
+
 /**
- * Floating 48 px style toggle anchored bottom-right on the homepage.
- * Switches `html[data-style]` between `current` and `halftone` without reloading
- * or resetting scroll, and manages the scroll-aware onboarding tooltip.
+ * Floating bottom-right utility dock mounted globally across all routes:
+ * 1. Persisted UI Sound mute/unmute toggle.
+ * 2. Dark / Halftone Light style toggle with one-time homepage onboarding tooltip.
  */
 export function StyleToggle() {
+  const pathname = usePathname();
   const style = useSyncExternalStore(
     subscribeToDocumentStyle,
     readDocumentStyle,
     getServerStyle
   );
+  const soundEnabled = useSyncExternalStore(
+    subscribeEnabled,
+    isEnabled,
+    getServerSoundEnabled
+  );
+
   const [autoVisible, setAutoVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [soundHovered, setSoundHovered] = useState(false);
+  const [soundFocused, setSoundFocused] = useState(false);
 
   const autoVisibleRef = useRef(false);
   const autoFinishedRef = useRef(false);
@@ -79,10 +102,26 @@ export function StyleToggle() {
     autoVisibleRef.current = false;
     autoFinishedRef.current = true;
     setAutoVisible(false);
+    try {
+      window.sessionStorage.setItem(TOOLTIP_SESSION_KEY, "1");
+    } catch {
+      // Ignore storage errors.
+    }
   }, [clearScrollStopTimer]);
 
-  // Automatic tooltip lifecycle: 500 ms fade-in, stays until first user scroll stops.
+  // Automatic onboarding tooltip: show once per session on the homepage until first scroll stops.
   useEffect(() => {
+    if (pathname !== "/") return;
+
+    try {
+      if (window.sessionStorage.getItem(TOOLTIP_SESSION_KEY) === "1") {
+        autoFinishedRef.current = true;
+        return;
+      }
+    } catch {
+      // Ignore storage errors.
+    }
+
     const showTimer = window.setTimeout(() => {
       if (!autoFinishedRef.current) {
         autoVisibleRef.current = true;
@@ -126,7 +165,6 @@ export function StyleToggle() {
     };
 
     const handlePointerDown = (e: PointerEvent) => {
-      // Detect scrollbar track/thumb interaction near the right viewport edge.
       if (e.clientX >= document.documentElement.clientWidth - 20) {
         activateUserScrollInput();
       }
@@ -137,6 +175,8 @@ export function StyleToggle() {
         finishAutoTooltip();
         setHovered(false);
         setFocused(false);
+        setSoundHovered(false);
+        setSoundFocused(false);
         return;
       }
       const target = e.target as HTMLElement | null;
@@ -190,9 +230,9 @@ export function StyleToggle() {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [clearScrollStopTimer, finishAutoTooltip]);
+  }, [pathname, clearScrollStopTimer, finishAutoTooltip]);
 
-  const handleToggle = () => {
+  const handleToggleStyle = () => {
     const next: UiStyle = style === "halftone" ? "current" : "halftone";
     document.documentElement.setAttribute("data-style", next);
     saveStylePreference(next);
@@ -201,67 +241,118 @@ export function StyleToggle() {
     setFocused(false);
   };
 
-  const tooltipVisible = autoVisible || hovered || focused;
-  const tooltipText =
+  const handleToggleSound = () => {
+    const next = !soundEnabled;
+    setEnabled(next);
+    if (next) {
+      play("click", { volume: 0.5 });
+    }
+    setSoundHovered(false);
+    setSoundFocused(false);
+  };
+
+  const soundTooltipVisible = soundHovered || soundFocused;
+  const styleTooltipVisible =
+    !soundTooltipVisible && (autoVisible || hovered || focused);
+  const styleTooltipText =
     style === "halftone" ? "Switch to dark view" : "Switch to light view";
+  const soundTooltipText = soundEnabled ? "Mute UI sounds" : "Unmute UI sounds";
 
   return (
-    <div className="fixed right-[calc(1rem+env(safe-area-inset-right))] bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 md:right-[calc(1.5rem+env(safe-area-inset-right))] md:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]">
-      <div
-        id="style-toggle-tooltip"
-        role="tooltip"
-        aria-hidden={!tooltipVisible}
-        className={`pointer-events-none absolute top-1/2 right-[calc(100%+12px)] -translate-y-1/2 max-w-[calc(100vw-5.5rem)] truncate border border-[#232730] bg-[#111318] px-3 py-1.5 font-mono text-xs text-[#f4f3ee] transition-opacity duration-200 motion-reduce:transition-none ${
-          tooltipVisible ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        {tooltipText}
+    <div className="fixed right-[calc(1rem+env(safe-area-inset-right))] bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-2.5 md:right-[calc(1.5rem+env(safe-area-inset-right))] md:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]">
+      {/* Sound Mute Toggle */}
+      <div className="relative">
+        <div
+          id="sound-toggle-tooltip"
+          role="tooltip"
+          aria-hidden={!soundTooltipVisible}
+          className={`pointer-events-none absolute top-1/2 right-[calc(100%+12px)] -translate-y-1/2 max-w-[calc(100vw-5.5rem)] truncate border border-hairline bg-surface px-3 py-1.5 font-mono text-xs text-ink-primary shadow-sm transition-opacity duration-200 motion-reduce:transition-none ${
+            soundTooltipVisible ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          {soundTooltipText}
+        </div>
+
+        <button
+          type="button"
+          aria-label={soundTooltipText}
+          aria-pressed={!soundEnabled}
+          aria-describedby="sound-toggle-tooltip"
+          onClick={handleToggleSound}
+          onMouseEnter={() => setSoundHovered(true)}
+          onMouseLeave={() => setSoundHovered(false)}
+          onFocus={() => setSoundFocused(true)}
+          onBlur={() => setSoundFocused(false)}
+          className={`flex h-10 w-10 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-hairline bg-surface transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal motion-reduce:transition-none ${
+            soundEnabled ? "text-ink-secondary hover:text-signal" : "text-ink-muted"
+          }`}
+        >
+          {soundEnabled ? (
+            <Volume2 className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <VolumeX className="h-4 w-4" aria-hidden="true" />
+          )}
+        </button>
       </div>
 
-      <button
-        type="button"
-        aria-label={tooltipText}
-        aria-pressed={style === "halftone"}
-        aria-describedby="style-toggle-tooltip"
-        data-sound-press="click"
-        data-sound-volume="0.5"
-        onClick={handleToggle}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
-        className="flex h-12 w-12 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-[#232730] bg-[#111318] text-[#ff5c28] transition-colors hover:bg-[#171a21] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5c28] motion-reduce:transition-none"
-      >
-        {style === "halftone" ? (
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="18"
-            viewBox="0 0 18 18"
-            fill="currentColor"
-          >
-            <circle cx="9" cy="9" r="6" />
-          </svg>
-        ) : (
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="18"
-            viewBox="0 0 18 18"
-            fill="currentColor"
-          >
-            <circle cx="4" cy="4" r="1.4" />
-            <circle cx="9" cy="4" r="1.4" />
-            <circle cx="14" cy="4" r="1.4" />
-            <circle cx="4" cy="9" r="1.4" />
-            <circle cx="9" cy="9" r="1.6" />
-            <circle cx="14" cy="9" r="1.4" />
-            <circle cx="4" cy="14" r="1.4" />
-            <circle cx="9" cy="14" r="1.4" />
-            <circle cx="14" cy="14" r="1.4" />
-          </svg>
-        )}
-      </button>
+      {/* Theme Style Toggle */}
+      <div className="relative">
+        <div
+          id="style-toggle-tooltip"
+          role="tooltip"
+          aria-hidden={!styleTooltipVisible}
+          className={`pointer-events-none absolute top-1/2 right-[calc(100%+12px)] -translate-y-1/2 max-w-[calc(100vw-5.5rem)] truncate border border-hairline bg-surface px-3 py-1.5 font-mono text-xs text-ink-primary shadow-sm transition-opacity duration-200 motion-reduce:transition-none ${
+            styleTooltipVisible ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          {styleTooltipText}
+        </div>
+
+        <button
+          type="button"
+          aria-label={styleTooltipText}
+          aria-pressed={style === "halftone"}
+          aria-describedby="style-toggle-tooltip"
+          data-sound-press="click"
+          data-sound-volume="0.5"
+          onClick={handleToggleStyle}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          className="flex h-12 w-12 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-hairline bg-surface text-signal transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal motion-reduce:transition-none"
+        >
+          {style === "halftone" ? (
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="currentColor"
+            >
+              <circle cx="9" cy="9" r="6" />
+            </svg>
+          ) : (
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="currentColor"
+            >
+              <circle cx="4" cy="4" r="1.4" />
+              <circle cx="9" cy="4" r="1.4" />
+              <circle cx="14" cy="4" r="1.4" />
+              <circle cx="4" cy="9" r="1.4" />
+              <circle cx="9" cy="9" r="1.6" />
+              <circle cx="14" cy="9" r="1.4" />
+              <circle cx="4" cy="14" r="1.4" />
+              <circle cx="9" cy="14" r="1.4" />
+              <circle cx="14" cy="14" r="1.4" />
+            </svg>
+          )}
+        </button>
+      </div>
     </div>
   );
 }

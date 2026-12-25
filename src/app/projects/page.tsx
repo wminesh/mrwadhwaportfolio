@@ -4,11 +4,14 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ToolCard } from "@/components/tools/ToolCard";
 import { CaseStudyCard } from "@/components/ui/CaseStudyCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { ALL_CASE_STUDIES, getCaseStudyHref } from "@/data/projects";
-import { PERSONAL_TOOLS } from "@/data/tools";
+import {
+  ALL_CASE_STUDIES,
+  PERSONAL_CASE_STUDIES,
+  getCaseStudyHref,
+} from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "Projects | Minesh Wadhwa",
+  title: "Projects — Minesh Wadhwa",
   description:
     "Product case studies and experiments across retail systems, EdTech growth, and platform reliability.",
 };
@@ -20,7 +23,8 @@ export default function ProjectsPage() {
 
       <main className="mx-auto max-w-6xl px-6 py-16">
         <SectionHeader
-          index="03"
+          as="h1"
+          index="01"
           label="PROJECT ARCHIVE"
           title="Projects & Case Studies"
           aside="Flagship product builds and bounded growth experiments."
@@ -36,15 +40,16 @@ export default function ProjectsPage() {
 
         <section aria-label="Personal Lab" className="mt-20">
           <SectionHeader
-            label="PERSONAL LAB"
+            index="02"
+            label="SIDE BUILDS"
             title="Personal Lab"
-            aside="Tools built for my own workflows. Read the brief or launch the live app."
+            aside="Tools built for my own routines. Read the brief or launch the live app."
           />
 
           <div className="grid grid-cols-1 border-t border-l border-hairline md:grid-cols-2">
-            {PERSONAL_TOOLS.map((tool) => (
-              <div key={tool.slug} className="flex">
-                <ToolCard tool={tool} />
+            {PERSONAL_CASE_STUDIES.map((study) => (
+              <div key={study.slug} className="flex">
+                <ToolCard study={study} />
               </div>
             ))}
           </div>

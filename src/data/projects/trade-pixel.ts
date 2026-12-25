@@ -1,7 +1,7 @@
 import type { CaseStudy } from "./types";
 
 export const tradePixelStudy: CaseStudy = {
-  index: "LAB",
+  index: "LAB 03",
   slug: "trade-pixel",
   category: "Product",
   tags: ["Personal Lab", "Local-First", "FastAPI", "SQLite", "Kite MCP"],
@@ -25,7 +25,7 @@ export const tradePixelStudy: CaseStudy = {
       beat: "01 // SUMMARY",
       title: "Scanning, chart study, and Zerodha execution in one UI",
       status: "verified",
-      tldr: "Built TradePixel with Python, FastAPI, SQLite, TradingView Lightweight Charts, and Zerodha Kite MCP so Screener.in shortlists, regime checks, chart-study scoring, and risk-sized GTT orders live in one local workspace.",
+      tldr: "Built TradePixel with Python, FastAPI, SQLite, Lightweight Charts, and Kite MCP. Shortlists, regime checks, chart scoring, and GTT tickets live together.",
       content:
         "I built TradePixel with Python, FastAPI, SQLite, and Zerodha Kite MCP so Screener.in shortlists, market regime checks, chart-study scoring, and risk-sized Good Till Triggered (GTT) orders live in one local app. Every candidate moves from scan to order ticket without leaving the workspace.",
       blocks: [
@@ -38,7 +38,7 @@ export const tradePixelStudy: CaseStudy = {
         },
         {
           type: "media-grid",
-          heading: "1. Scanner & Chart Study",
+          heading: "Scanner & Chart Study",
           columns: 2,
           items: [
             {
@@ -58,7 +58,7 @@ export const tradePixelStudy: CaseStudy = {
       beat: "02 // THE FRICTION",
       title: "Disconnected tools broke discipline at every handoff",
       status: "verified",
-      tldr: "Running Screener.in exports, TradingView checks, manual sizing math, and Zerodha Kite order entry across separate tools made enforcing regime and risk rules hard to sustain.",
+      tldr: "Screener.in exports, chart checks, manual sizing math, and Kite orders lived across separate tabs. Regime and risk rules broke at every handoff.",
       content:
         "Managing Screener.in exports, TradingView chart checks, manual position-sizing math, and Zerodha Kite order entry across separate tools was difficult to sustain consistently. Context broke at every handoff, making it hard to enforce the same regime, setup, and risk rules on every trade.",
       blocks: [
@@ -75,7 +75,7 @@ export const tradePixelStudy: CaseStudy = {
           },
           right: {
             badge: "AFTER · UNIFIED PIPELINE",
-            title: "Ingest -> Scan -> Readiness -> GTT",
+            title: "Ingest → Scan → Readiness → GTT",
             points: [
               "Screener.in shortlists flow directly into regime and sector-RS scoring.",
               "120-Day Decision Chart + Chart Study + OOS Backtest Edge gate every ticket.",
@@ -89,7 +89,7 @@ export const tradePixelStudy: CaseStudy = {
       beat: "03 // TRADE-OFF",
       title: "Local SQLite with gated readiness over scattered scripts",
       status: "verified",
-      tldr: "Chose a local FastAPI and SQLite pipeline wired to Zerodha Kite MCP over separate spreadsheets and scripts, keeping market history, strategy thresholds, and trade logs local and instant.",
+      tldr: "Chose local FastAPI, SQLite, and Kite MCP over scattered scripts and sheets. Market history, thresholds, and trade logs stay instant and private.",
       content:
         "I chose a local FastAPI and SQLite architecture wired to Zerodha Kite MCP over keeping separate spreadsheets and scripts so every setup, chart-study verdict, and GTT ticket shares one source of truth. Trading away cloud hosting kept market history, strategy thresholds, and trade logs local and instant.",
       blocks: [
@@ -140,7 +140,7 @@ export const tradePixelStudy: CaseStudy = {
       beat: "04 // OUTPUT",
       title: "Mon/Wed/Fri digests, walk-forward backtests, and GTT sync",
       status: "verified",
-      tldr: "Every candidate clears regime, chart-study, and backtest gates before reaching Zerodha, alongside Mon/Wed/Fri scan digests and active/stale GTT sync.",
+      tldr: "Every candidate clears regime, chart-study, and backtest gates before reaching Zerodha. Mon/Wed/Fri digests track setups alongside active and stale GTT sync.",
       content:
         "Mon/Wed/Fri scans track setup lifecycles in digests, backtests measure gross-R walk-forward expectancy alongside live signal outcomes, and active or stale GTTs sync directly with Zerodha.",
       blocks: [
@@ -152,7 +152,7 @@ export const tradePixelStudy: CaseStudy = {
             {
               src: "/tools/trade-pixel/scan-digests.png",
               alt: "TradePixel Mon/Wed/Fri Scan Digest showing BULL market breadth and setup flags",
-              title: "2. Scan Digests",
+              title: "Scan Digests",
               caption:
                 "Mon/Wed/Fri Scan Digest (2026-12-23) with Market Summary (BULL, 92.9% breadth), New, Active, and Expired Flags.",
               width: 1280,
@@ -161,7 +161,7 @@ export const tradePixelStudy: CaseStudy = {
             {
               src: "/tools/trade-pixel/backtest-journal.png",
               alt: "TradePixel Gross-R Walk-Forward Backtester and Trade Journal",
-              title: "3. Backtest & Journal",
+              title: "Backtest & Journal",
               caption:
                 "Gross-R Walk-Forward Backtester, Live Scanner Signal Outcomes, Zerodha Holdings, and Paper/Live Trade Journal.",
               width: 1280,
@@ -170,7 +170,7 @@ export const tradePixelStudy: CaseStudy = {
             {
               src: "/tools/trade-pixel/active-stale-gtts.png",
               alt: "TradePixel All Active Zerodha GTTs view showing active and stale orders",
-              title: "4. Active & Stale GTTs",
+              title: "Active & Stale GTTs",
               caption:
                 "Live Zerodha GTT sync highlighting active orders (PRIVISCL) and stale warnings (MEDANTA 3d STALE) with one-click Cancel.",
               width: 1280,

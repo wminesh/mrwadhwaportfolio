@@ -1,7 +1,7 @@
 import type { CaseStudy } from "./types";
 
 export const xcelCtaButtonTestStudy: CaseStudy = {
-  index: "02A",
+  index: "03",
   slug: "xcel-cta-button-test",
   category: "EdTech & Growth",
   tags: ["EdTech & Growth", "A/B Experiment", "Ad Conversion"],
@@ -19,6 +19,32 @@ export const xcelCtaButtonTestStudy: CaseStudy = {
     { label: "Over 7% Conversion", scope: "Register Now" },
     { label: "10,000+ Impressions", scope: "~3,333 / variant" },
     { label: "3 Variants Tested", scope: "Identical creative" },
+  ],
+  tldrBeats: [
+    {
+      beat: "01 // PROBLEM",
+      title: "One static button blurred parent and student intent",
+      status: "verified",
+      content:
+        "One static button served both paid ads and live app alerts, blurring parent discovery and student urgency.",
+      tldr: "One static button served both paid ads and live app alerts, blurring parent discovery and student urgency.",
+    },
+    {
+      beat: "02 // EXPERIMENT",
+      title: "Three button labels tested on identical creative",
+      status: "verified",
+      content:
+        "Froze creative across 10,000+ impressions (~3,333/arm) and tested Register Now, Join Now, and Know More.",
+      tldr: "Froze creative across 10,000+ impressions (~3,333/arm) and tested Register Now, Join Now, and Know More.",
+    },
+    {
+      beat: "03 // OUTCOME",
+      title: "Over 7% conversion and segment-matched defaults",
+      status: "verified",
+      content:
+        "Register Now cleared 7% conversion overall as the ad default. Join Now powered live alerts; Know More targeted parents 35–45 (pre-test baseline unlogged).",
+      tldr: "Register Now cleared 7% conversion overall as the ad default. Join Now powered live alerts; Know More targeted parents 35–45 (pre-test baseline unlogged).",
+    },
   ],
   beats: [
     {

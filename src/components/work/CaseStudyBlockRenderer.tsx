@@ -5,15 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, FileText } from "lucide-react";
 import type { CaseStudyBlock } from "@/data/portfolio";
+import { isExternalHref, withBasePath } from "@/lib/paths";
 
 interface CaseStudyBlockRendererProps {
   blocks: CaseStudyBlock[];
-}
-
-function withBasePath(src: string): string {
-  if (!src.startsWith("/")) return src;
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  return `${basePath}${src}`;
 }
 
 function BlockHeading({ children }: { children?: string }) {
@@ -99,8 +94,10 @@ function AbSwitcherBlock({
               type="button"
               role="tab"
               aria-selected={isSelected}
+              data-sound-select="tick"
+              data-sound-volume="0.45"
               onClick={() => setSelectedId(variant.id)}
-              className={`cursor-pointer border px-3 py-1.5 font-mono text-xs tracking-wider uppercase transition-colors ${
+              className={`cursor-pointer border px-3 py-1.5 font-mono text-xs tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
                 isSelected
                   ? "border-signal bg-signal text-canvas font-medium"
                   : "border-hairline bg-surface text-ink-secondary hover:bg-surface-hover hover:text-ink-primary"
@@ -169,8 +166,10 @@ function ChannelTabsBlock({
               type="button"
               role="tab"
               aria-selected={isSelected}
+              data-sound-select="tick"
+              data-sound-volume="0.45"
               onClick={() => setSelectedId(channel.id)}
-              className={`cursor-pointer border px-3 py-1.5 font-mono text-xs tracking-wider uppercase transition-colors ${
+              className={`cursor-pointer border px-3 py-1.5 font-mono text-xs tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
                 isSelected
                   ? "border-signal bg-signal text-canvas font-medium"
                   : "border-hairline bg-surface text-ink-secondary hover:bg-surface-hover hover:text-ink-primary"
@@ -246,8 +245,10 @@ function LifecycleBlock({
               type="button"
               role="tab"
               aria-selected={isSelected}
+              data-sound-select="tick"
+              data-sound-volume="0.45"
               onClick={() => setSelectedId(stage.id)}
-              className={`cursor-pointer border px-3 py-2.5 text-left transition-colors ${
+              className={`cursor-pointer border px-3 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
                 isSelected
                   ? "border-signal bg-signal text-canvas"
                   : "border-hairline bg-surface text-ink-secondary hover:bg-surface-hover hover:text-ink-primary"
@@ -577,7 +578,9 @@ export function CaseStudyBlockRenderer({
                         href={withBasePath(item.src)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex flex-col justify-between border border-hairline bg-canvas p-5 transition-colors hover:border-signal/60 hover:bg-surface-hover"
+                        data-sound-select="tick"
+                        data-sound-volume="0.45"
+                        className="group flex flex-col justify-between border border-hairline bg-canvas p-5 transition-colors hover:border-signal/60 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">
@@ -632,13 +635,11 @@ export function CaseStudyBlockRenderer({
             );
           }
 
-          case "link-card":
-            return (
-              <Link
-                key={index}
-                href={block.href}
-                className="group flex flex-col justify-between gap-4 border border-hairline bg-canvas p-5 transition-colors hover:border-signal/60 hover:bg-surface-hover sm:flex-row sm:items-center"
-              >
+          case "link-card": {
+            const cardClasses =
+              "group flex flex-col justify-between gap-4 border border-hairline bg-canvas p-5 transition-colors hover:border-signal/60 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:flex-row sm:items-center";
+            const cardContent = (
+              <>
                 <div className="space-y-1.5">
                   {block.badge ? (
                     <span className="inline-block border border-signal/35 bg-signal/10 px-2 py-0.5 font-mono text-[10px] tracking-wider text-signal uppercase">
@@ -656,8 +657,39 @@ export function CaseStudyBlockRenderer({
                   {block.ctaLabel ?? "Read Case Study"}
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
+              </>
+            );
+
+            if (isExternalHref(block.href)) {
+              return (
+                <a
+                  key={index}
+                  href={block.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-sound-select="tick"
+                  data-sound-volume="0.45"
+                  className={cardClasses}
+                >
+                  {cardContent}
+                </a>
+              );
+            }
+
+            const isWorkRoute = block.href.startsWith("/work/");
+            return (
+              <Link
+                key={index}
+                href={block.href}
+                className={cardClasses}
+                {...(isWorkRoute
+                  ? {}
+                  : { "data-sound-select": "tick", "data-sound-volume": "0.45" })}
+              >
+                {cardContent}
               </Link>
             );
+          }
 
           default:
             return null;

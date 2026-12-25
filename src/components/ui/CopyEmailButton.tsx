@@ -33,6 +33,8 @@ export function CopyEmailButton({
       type="button"
       onClick={handleCopy}
       aria-live="polite"
+      data-sound-press="click"
+      data-sound-volume="0.5"
       className={`inline-flex cursor-pointer items-center gap-2 border border-hairline bg-surface px-5 py-3 font-mono text-xs tracking-wider text-ink-primary uppercase transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${className}`}
     >
       {copied ? (

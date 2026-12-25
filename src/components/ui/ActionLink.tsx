@@ -24,18 +24,22 @@ export function ActionLink({
   className = "",
 }: ActionLinkProps) {
   const isInternal = href.startsWith("/");
+  const isWorkRoute = href.startsWith("/work/");
   const classes = `inline-flex items-center gap-2 px-5 py-3 font-mono text-xs tracking-wider uppercase transition-all ${STYLES[variant]} ${className}`;
+  const soundProps = isWorkRoute
+    ? {}
+    : { "data-sound-press": "click", "data-sound-volume": "0.5" };
 
   if (isInternal) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} {...soundProps}>
         {children}
       </Link>
     );
   }
 
   return (
-    <a href={href} className={classes}>
+    <a href={href} className={classes} {...soundProps}>
       {children}
     </a>
   );

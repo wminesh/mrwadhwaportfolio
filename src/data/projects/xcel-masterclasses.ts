@@ -5,7 +5,7 @@ export const xcelMasterclassesStudy: CaseStudy = {
   slug: "xcel-masterclasses",
   category: "EdTech & Growth",
   tags: ["EdTech & Growth", "Live Funnel", "Lead Qualification"],
-  eyebrow: "Byju's · Senior Product Manager · 2020–2023",
+  eyebrow: "Byju's · Senior Product Manager · 2020 – 2023",
   title: "250,000+ qualified leads from gated live masterclasses",
   hook: "Replaced cold home-demo requests with a gated fortnightly live show, passing 15,000 sales-qualified leads per episode to sales.",
   heroMetric: "250,000+",
@@ -20,6 +20,40 @@ export const xcelMasterclassesStudy: CaseStudy = {
     { label: "15,000 SQLs / Episode", scope: "Deduplicated" },
     { label: "10% Live Attendance", scope: "400K → 40K / show" },
   ],
+  tldrBeats: [
+    {
+      beat: "01 // PROBLEM",
+      title: "Cold home-demo ads asked for trust too early",
+      status: "verified",
+      content:
+        "Cold home-demo ads asked parents for trust too early. Free app trials left sales guessing who was ready to buy.",
+      tldr: "Cold home-demo ads asked parents for trust too early. Free app trials left sales guessing who was ready to buy.",
+    },
+    {
+      beat: "02 // DECISION",
+      title: "Gated live show split across Zoom and unlisted YouTube",
+      status: "verified",
+      content:
+        "Replaced cold demos with a gated fortnightly live show. Split surfaces: gated Zoom for free prospects, unlisted YouTube for paid users.",
+      tldr: "Replaced cold demos with a gated fortnightly live show. Split surfaces: gated Zoom for free prospects, unlisted YouTube for paid users.",
+    },
+    {
+      beat: "03 // EXECUTION",
+      title: "24 sessions on a 14-day promotion cycle",
+      status: "verified",
+      content:
+        "Ran 24 sessions across 10 months with 1.2M emails and 700K capped SMS/WhatsApp reminders per show.",
+      tldr: "Ran 24 sessions across 10 months with 1.2M emails and 700K capped SMS/WhatsApp reminders per show.",
+    },
+    {
+      beat: "04 // OUTCOME",
+      title: "250,000+ unique SQLs and 40,000 live viewers per show",
+      status: "verified",
+      content:
+        "Generated 250,000+ unique SQLs (15,000/episode vs. 10,000 target) and 40,000 live viewers/show. Pre-Xcel baselines and revenue conversion remain unlogged.",
+      tldr: "Generated 250,000+ unique SQLs (15,000/episode vs. 10,000 target) and 40,000 live viewers/show. Pre-Xcel baselines and revenue conversion remain unlogged.",
+    },
+  ],
   beats: [
     {
       beat: "01 // BEFORE-STATE & STAKES",
@@ -32,7 +66,7 @@ export const xcelMasterclassesStudy: CaseStudy = {
           type: "prose",
           paragraphs: [
             "Parents of students in classes 4–10 saw top-of-funnel ads asking for an in-home sales demo upfront, or entered free app trials with no mid-funnel intent signal. Cold demo requests drove high drop-off and wasted field-sales capacity, while free app sign-ups left sales guessing who was ready to buy.",
-            "Market context: India's EdTech sector hovered around US$7.5 billion in 2022–2023, with K–12 holding roughly 43% share (India Brand Equity Foundation). As EdTech venture funding fell from US$2.1 billion in 2022 to US$207 million in 2023, K–12 teams had to replace high-cost cold demo acquisition with lower-cost, higher-intent lead funnels.",
+            "Market context: India's EdTech sector hovered around US$7.5 billion in 2022 – 2023, with K–12 holding roughly 43% share (India Brand Equity Foundation). As EdTech venture funding fell from US$2.1 billion in 2022 to US$207 million in 2023, K–12 teams had to replace high-cost cold demo acquisition with lower-cost, higher-intent lead funnels.",
             "Target success metric: Generate at least 10,000 deduplicated sales-qualified leads (parents meeting sales-readiness criteria) per episode at a lower cost per lead than cold home-demo campaigns.",
           ],
         },
@@ -165,8 +199,8 @@ export const xcelMasterclassesStudy: CaseStudy = {
       ],
     },
     {
-      beat: "05 // CHAPTER: BROADCAST GATE",
-      title: "Chapter: Split Zoom vs. unlisted YouTube broadcast gate",
+      beat: "05 // BROADCAST GATE",
+      title: "Split Zoom vs. unlisted YouTube broadcast gate",
       status: "verified",
       content:
         "Sending unpaid prospects to gated Zoom and paid users to unlisted YouTube preserved phone capture for free leads without adding login friction for subscribers.",
@@ -302,7 +336,7 @@ export const xcelMasterclassesStudy: CaseStudy = {
       title: "250,000+ unique qualified leads across 24 sessions",
       status: "verified",
       content:
-        "Over a 10-month run (May–February), Xcel shifted Byju's from cold demo-first capture to a 250,000+ deduplicated SQL funnel.",
+        "Over a 10-month run (May – February), Xcel shifted Byju's from cold demo-first capture to a 250,000+ deduplicated SQL funnel.",
       blocks: [
         {
           type: "comparison",
@@ -327,7 +361,7 @@ export const xcelMasterclassesStudy: CaseStudy = {
         },
         {
           type: "math",
-          heading: "Deduplication & Target Check (24 Sessions, May–February)",
+          heading: "Deduplication & Target Check (24 Sessions, May – February)",
           lines: [
             {
               key: "Upfront target per episode",

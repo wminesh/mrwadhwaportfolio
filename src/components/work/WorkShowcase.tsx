@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type CaseStudy, getCaseStudyHref } from "@/data/projects";
 import { useBlobTransition } from "@/components/providers/BlobTransitionProvider";
-import { useSvgFollowScroll } from "@/components/ui/SvgFollowScroll";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { play } from "@/lib/sound";
 
 interface WorkShowcaseProps {
   studies: CaseStudy[];
@@ -34,7 +34,6 @@ interface ArcCardItemProps {
     origin?: { x: number; y: number }
   ) => void;
   onStepBy: (delta: number) => void;
-  onHoverChange: (active: boolean) => void;
 }
 
 /**
@@ -50,7 +49,6 @@ function ArcCardItem({
   registerCardRef,
   onCardClick,
   onStepBy,
-  onHoverChange,
 }: ArcCardItemProps) {
   const cardElRef = useRef<HTMLDivElement | null>(null);
   const xrayLayerRef = useRef<HTMLDivElement>(null);
@@ -99,6 +97,8 @@ function ArcCardItem({
     let focused = false;
     let blobAlpha = 0;
     let rafId = 0;
+    let isHalftone =
+      document.documentElement.getAttribute("data-style") === "halftone";
     const startTime = performance.now();
 
     const drawLattice = (elapsedSec: number) => {
@@ -106,8 +106,11 @@ function ArcCardItem({
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // 20% opacity telemetry grid & nodes for crisp #090A0C text legibility
-      ctx.strokeStyle = "rgba(9, 10, 12, 0.20)";
+      // Theme-aware telemetry grid & nodes matching HeroTextInversionOverlay
+      const latticeColor = isHalftone
+        ? "rgba(242, 242, 237, 0.22)"
+        : "rgba(9, 10, 12, 0.20)";
+      ctx.strokeStyle = latticeColor;
       ctx.lineWidth = 1;
 
       const spanW = width + LATTICE_BLEED * 2;
@@ -150,7 +153,7 @@ function ArcCardItem({
       }
       ctx.stroke();
 
-      ctx.fillStyle = "rgba(9, 10, 12, 0.20)";
+      ctx.fillStyle = latticeColor;
       for (let r = 0; r < LATTICE_ROWS; r++) {
         for (let c = 0; c < LATTICE_COLS; c++) {
           const p = gridPts[r][c];
@@ -298,7 +301,6 @@ function ArcCardItem({
         lastY = pt.y;
       }
       hovered = true;
-      onHoverChange(true);
       ensureRunning();
     };
 
@@ -311,7 +313,6 @@ function ArcCardItem({
       targetY = pt.y;
       if (!hovered) {
         hovered = true;
-        onHoverChange(true);
       }
       ensureRunning();
     };
@@ -320,7 +321,6 @@ function ArcCardItem({
       if (e.pointerType === "touch") return;
       hovered = false;
       focused = false;
-      onHoverChange(false);
       ensureRunning();
     };
 
@@ -339,15 +339,22 @@ function ArcCardItem({
       focused = true;
       targetX = width * 0.5;
       targetY = height * 0.5;
-      onHoverChange(true);
       ensureRunning();
     };
 
     const onBlur = () => {
       focused = false;
-      onHoverChange(false);
       ensureRunning();
     };
+
+    const styleObserver = new MutationObserver(() => {
+      isHalftone =
+        document.documentElement.getAttribute("data-style") === "halftone";
+    });
+    styleObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-style"],
+    });
 
     card.addEventListener("pointerenter", onPointerEnter, { passive: true });
     card.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -362,6 +369,7 @@ function ArcCardItem({
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      styleObserver.disconnect();
       card.removeEventListener("pointerenter", onPointerEnter);
       card.removeEventListener("pointermove", onPointerMove);
       card.removeEventListener("pointerleave", onPointerLeave);
@@ -371,7 +379,7 @@ function ArcCardItem({
       window.removeEventListener("pointerdown", onWindowPointerDown);
       window.removeEventListener("resize", syncSize);
     };
-  }, [onHoverChange]);
+  }, []);
 
   return (
     <div
@@ -409,7 +417,7 @@ function ArcCardItem({
       style={{
         boxShadow: isCenter
           ? strokeCoupled
-            ? "0 0 32px 14px var(--bg-canvas), 0 0 28px rgba(255, 92, 40, 0.14)"
+            ? "0 0 32px 14px var(--bg-canvas), 0 0 28px var(--accent-signal-dim)"
             : "0 0 28px 14px var(--bg-canvas)"
           : "0 0 24px 12px var(--bg-canvas)",
       }}
@@ -421,11 +429,20 @@ function ArcCardItem({
           : "border-hairline bg-surface/90 hover:border-signal/60 hover:bg-surface-hover/90"
       }`}
     >
-      {/* Resting state: ONLY the Headline is visible */}
+      {/* Resting state: Headline centered; compact context shown automatically on touch devices */}
       <div className="pointer-events-none relative z-10 my-auto">
         <h3 className="font-display text-[40px] leading-[0.92] tracking-wide text-ink-primary sm:text-[46px]">
           {study.title}
         </h3>
+      </div>
+
+      <div className="pointer-events-none relative z-10 mt-auto hidden flex-col gap-1 border-t border-hairline pt-2.5 [@media(hover:none)]:flex">
+        <p className="font-mono text-[11px] font-medium tracking-wider text-signal uppercase">
+          {study.job.company}
+        </p>
+        <p className="truncate font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+          {study.tags.slice(0, 2).join(" · ")}
+        </p>
       </div>
 
       {/* X-Ray Telemetry Blob Layer: covers the headline and reveals All Tags + Job Details in the same slot */}
@@ -478,7 +495,6 @@ function ArcCardItem({
  */
 export function WorkShowcase({ studies }: WorkShowcaseProps) {
   const { navigateWithBlob } = useBlobTransition();
-  const { setStrokeHighlight, pulseStroke } = useSvgFollowScroll();
 
   const stageWrapRef = useRef<HTMLDivElement>(null);
   const arcRef = useRef<HTMLDivElement>(null);
@@ -498,7 +514,6 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
   );
   const wheelLockRef = useRef(0);
   const lastScrollProgressRef = useRef<number | null>(null);
-  const scrollSettleTimerRef = useRef<number>(0);
 
   const count = studies.length;
 
@@ -570,7 +585,7 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
   }, [drawArc]);
 
   const goToContinuous = useCallback(
-    (nextRaw: number) => {
+    (nextRaw: number, withSound = false) => {
       if (count === 0) return;
       const snapped = Math.round(nextRaw);
       targetRef.current = snapped;
@@ -579,23 +594,25 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
       if (nextMod !== activeIndexRef.current) {
         activeIndexRef.current = nextMod;
         setActiveIndex(nextMod);
-        pulseStroke();
+        if (withSound) {
+          play("tick", { volume: 0.4 });
+        }
       }
 
       startAnimation();
     },
-    [count, pulseStroke, startAnimation]
+    [count, startAnimation]
   );
 
   const stepToIndex = useCallback(
-    (targetIdx: number) => {
+    (targetIdx: number, withSound = true) => {
       if (count === 0) return;
       const currentSnapped = Math.round(targetRef.current);
       const currentMod = wrapIndex(currentSnapped, count);
       let diff = (targetIdx - currentMod) % count;
       if (diff > count / 2) diff -= count;
       if (diff < -count / 2) diff += count;
-      goToContinuous(currentSnapped + diff);
+      goToContinuous(currentSnapped + diff, withSound);
     },
     [count, goToContinuous]
   );
@@ -616,7 +633,7 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
       const now = performance.now();
       if (now - wheelLockRef.current < 180) return;
       wheelLockRef.current = now;
-      goToContinuous(Math.round(targetRef.current) + Math.sign(e.deltaX));
+      goToContinuous(Math.round(targetRef.current) + Math.sign(e.deltaX), true);
     };
 
     arcEl?.addEventListener("wheel", onWheel, { passive: false });
@@ -641,7 +658,6 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
       drag.moved = Math.max(drag.moved, Math.abs(dx));
       if (drag.moved > 5) {
         setIsDragging(true);
-        setStrokeHighlight(true);
       }
 
       const cw = cardRefs.current[0]?.offsetWidth || 240;
@@ -664,7 +680,6 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
       const moved = drag.moved;
       dragRef.current = null;
       setIsDragging(false);
-      setStrokeHighlight(false);
 
       if (moved > 5) {
         suppressClickRef.current = true;
@@ -684,7 +699,7 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerUp);
     };
-  }, [count, goToContinuous, setStrokeHighlight, startAnimation]);
+  }, [count, goToContinuous, startAnimation]);
 
   // ScrollTrigger coupling between SvgFollowScroll's vertical passage and the Arc stage
   useGSAP(
@@ -744,7 +759,6 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
               if (nextMod !== activeIndexRef.current) {
                 activeIndexRef.current = nextMod;
                 setActiveIndex(nextMod);
-                pulseStroke();
               }
 
               startAnimation();
@@ -752,23 +766,15 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
           },
         }
       );
-
-      return () => {
-        if (scrollSettleTimerRef.current) {
-          window.clearTimeout(scrollSettleTimerRef.current);
-          scrollSettleTimerRef.current = 0;
-        }
-      };
     },
-    { scope: stageWrapRef, dependencies: [count, goToContinuous, pulseStroke, startAnimation] }
+    { scope: stageWrapRef, dependencies: [count, startAnimation] }
   );
 
   const openStudy = useCallback(
     (study: CaseStudy, origin?: { x: number; y: number }) => {
-      pulseStroke();
       navigateWithBlob(getCaseStudyHref(study), origin);
     },
-    [navigateWithBlob, pulseStroke]
+    [navigateWithBlob]
   );
 
   const handleCardClick = useCallback(
@@ -797,7 +803,7 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
   const handleStepBy = useCallback(
     (delta: number) => {
       const nextPos = Math.round(targetRef.current) + delta;
-      goToContinuous(nextPos);
+      goToContinuous(nextPos, true);
       cardRefs.current[wrapIndex(nextPos, count)]?.focus();
     },
     [count, goToContinuous]
@@ -814,10 +820,6 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
         aria-label="Selected project cards"
         onPointerDown={(e) => {
           if (count <= 1) return;
-          if (scrollSettleTimerRef.current) {
-            window.clearTimeout(scrollSettleTimerRef.current);
-            scrollSettleTimerRef.current = 0;
-          }
           targetRef.current = posRef.current;
           dragRef.current = {
             x: e.clientX,
@@ -847,7 +849,6 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
             registerCardRef={registerCardRef}
             onCardClick={handleCardClick}
             onStepBy={handleStepBy}
-            onHoverChange={setStrokeHighlight}
           />
         ))}
       </div>
@@ -868,8 +869,8 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
                 role="tab"
                 aria-selected={isCurrent}
                 aria-label={`Select ${study.title}`}
-                onClick={() => stepToIndex(index)}
-                className={`h-1.5 cursor-pointer transition-all duration-200 ${
+                onClick={() => stepToIndex(index, true)}
+                className={`h-1.5 cursor-pointer transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
                   isCurrent
                     ? "w-7 bg-signal"
                     : "w-3 bg-hairline hover:bg-ink-muted"

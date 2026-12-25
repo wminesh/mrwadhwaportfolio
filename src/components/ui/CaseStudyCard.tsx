@@ -40,7 +40,7 @@ export function CaseStudyCard({
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 92, 40, 0.12), transparent 65%)",
+            "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--accent-signal-dim), transparent 65%)",
         }}
       />
 

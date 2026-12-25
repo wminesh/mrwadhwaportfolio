@@ -50,7 +50,7 @@ export const CAREER_TIMELINE_EVENTS: TimelineMajorEvent[] = [
     minorEvents: [
       {
         id: "iimb-egmp",
-        badge: "EDUCATION · 2025–2026",
+        badge: "EDUCATION · 2025 – 2026",
         title:
           "Completed IIM Bangalore's Executive General Management Program",
         detail:
@@ -61,7 +61,7 @@ export const CAREER_TIMELINE_EVENTS: TimelineMajorEvent[] = [
         id: "lowes-store-setup-procurement",
         badge: "LAUNCH · Store Setup",
         title:
-          "Standardized store-type planning cut procurement cycles 20%",
+          "Standardized store-type templates sped up hardware procurement planning",
         detail:
           "Replaced manual spreadsheet planning with store-type hardware templates, senior-engineer overrides, and Excel compatibility.",
         meta: "Infra & Ops BU",
@@ -73,7 +73,7 @@ export const CAREER_TIMELINE_EVENTS: TimelineMajorEvent[] = [
         title:
           "ATOM, an asset management platform, cut yearly costs",
         detail:
-          "Connected operations, finance, and infrastructure workflows to deliver $2M in annual cost savings.",
+          "Connected operations, finance, and infrastructure teams on one enterprise asset lifecycle platform.",
         meta: "Infra & Ops BU",
       },
       {
@@ -133,7 +133,7 @@ export const CAREER_TIMELINE_EVENTS: TimelineMajorEvent[] = [
         id: "healthq-retention",
         badge: "LAUNCH · Retention",
         title:
-          "Launched WhatsApp, Telegram & newsletter retention loops (+20% brand)",
+          "Launched WhatsApp, Telegram, and newsletter retention loops for patient communities",
         detail:
           "Paired organic search content with direct community messaging channels for patient retention.",
         meta: "HealthQ Rehab",

@@ -10,7 +10,7 @@ import { TagPill } from "@/components/ui/TagPill";
 import { DESIGN_TOKENS, FLAGSHIP_CASE_STUDIES } from "@/data/portfolio";
 
 export const metadata: Metadata = {
-  title: "Design System",
+  title: "Design System — Minesh Wadhwa",
   robots: {
     index: false,
     follow: false,
@@ -43,7 +43,7 @@ export default function DesignSystemPage() {
             index="01"
             label="COLOR SYSTEM"
             title="Obsidian & Telemetry Copper"
-            aside="One primary signal color (#FF5C28). Everything else stays neutral."
+            aside="One primary signal color (#FF5C28 dark / #B83507 halftone). Toggle themes bottom-right to inspect live tokens."
           />
           <div className="grid grid-cols-1 border-t border-l border-hairline sm:grid-cols-2 lg:grid-cols-4">
             {DESIGN_TOKENS.map((token) => (
@@ -53,7 +53,7 @@ export default function DesignSystemPage() {
               >
                 <div
                   className="mb-4 h-16 w-full border border-hairline"
-                  style={{ backgroundColor: token.hex }}
+                  style={{ backgroundColor: `var(${token.token})` }}
                 />
                 <p className="font-mono text-xs text-ink-primary uppercase">
                   {token.name}
@@ -83,7 +83,7 @@ export default function DesignSystemPage() {
                 Display · Bebas Neue · clamp(3rem, 7vw, 6rem)
               </p>
               <p className="mt-2 font-display text-5xl leading-[0.96] tracking-wide sm:text-6xl">
-                Cut ~$10M in annual order cancellations
+                20% faster store-setup procurement cycles
               </p>
             </div>
 
@@ -92,8 +92,8 @@ export default function DesignSystemPage() {
                 Editorial Serif · Lora Italic · Pull-Quotes & Asides
               </p>
               <p className="mt-2 max-w-2xl font-serif text-xl italic text-ink-primary">
-                &ldquo;Right, but wrong. Adding ops headcount wouldn&apos;t fix
-                silent checkout failures.&rdquo;
+                &ldquo;Right, but wrong. Replacing Excel outright would have
+                broken how store teams already worked.&rdquo;
               </p>
             </div>
 
@@ -102,9 +102,9 @@ export default function DesignSystemPage() {
                 Body Sans · Plus Jakarta Sans · 16px / 1.6 measure
               </p>
               <p className="mt-2 max-w-prose text-base leading-relaxed text-ink-secondary">
-                Store setup teams fought manual catalog lookups across multiple
-                sheets. Replaced them with an AI-driven procurement and catalog
-                system that cut cycle times by 20%.
+                Store setup teams built equipment lists from scratch in
+                spreadsheets. Standardized store-type templates with
+                senior-engineer overrides cut pilot procurement cycles by 20%.
               </p>
             </div>
 
@@ -113,7 +113,7 @@ export default function DesignSystemPage() {
                 Telemetry · JetBrains Mono · Tabular Figures
               </p>
               <p className="mt-2 font-mono text-2xl tabular-nums text-signal">
-                ~$10,000,000 / YR · 99.99% RELIABILITY · -20% CYCLE TIME
+                250,000+ UNIQUE SQLS · 99.99% RELIABILITY · -20% CYCLE TIME
               </p>
             </div>
           </div>
@@ -133,10 +133,10 @@ export default function DesignSystemPage() {
             <ActionLink href="mailto:w.minesh@gmail.com" variant="secondary">
               Secondary Action <ArrowUpRight className="h-4 w-4" />
             </ActionLink>
-            <TagPill variant="signal" scope="PROD">
+            <TagPill variant="signal" scope="PILOT">
               -20% Cycle Time
             </TagPill>
-            <TagPill variant="default">AI Procurement</TagPill>
+            <TagPill variant="default">Store-Type Templates</TagPill>
             <TagPill variant="muted">Scope Pending</TagPill>
           </div>
 
@@ -144,11 +144,11 @@ export default function DesignSystemPage() {
             <MetricCell
               value="20% faster"
               label="Store-setup procurement cycle at Lowe's"
-              scope="PROD"
+              scope="PILOT"
             />
             <MetricCell
-              value="2.5L+ SQLs"
-              label="Byju's Xcel (15%+ app push CTR)"
+              value="250,000+ SQLs"
+              label="Byju's Xcel (24 sessions · 10 mos)"
               scope="ACTUAL"
             />
           </div>

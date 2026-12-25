@@ -10,7 +10,6 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { StyleToggle } from "@/components/ui/StyleToggle";
 import { WorkShowcase } from "@/components/work/WorkShowcase";
 import {
   CAREER_TIMELINE_EVENTS,
@@ -194,7 +193,7 @@ export default function Home() {
           {/* Sticky Hero + Scroll Membrane Curtain */}
           <section
             ref={heroTrackRef}
-            className="relative z-20 -mt-[57px] w-full pointer-events-none motion-safe:h-[145vh]"
+            className="relative z-20 -mt-[var(--site-header-height)] w-full pointer-events-none motion-safe:h-[145vh]"
           >
             <div
               ref={heroStageRef}
@@ -213,7 +212,7 @@ export default function Home() {
 
               <div
                 ref={heroTextWrapRef}
-                className="relative z-10 w-full px-5 pt-[57px] sm:px-8 lg:px-12"
+                className="relative z-10 w-full px-5 pt-[var(--site-header-height)] sm:px-8 lg:px-12"
               >
                 <p
                   ref={eyebrowRef}
@@ -253,110 +252,115 @@ export default function Home() {
           <AboutMeSection />
         </div>
 
-        <div className="relative z-30 mx-auto max-w-[88rem] px-6">
+        <div className="relative z-30">
           <section id="work" className="mt-16 scroll-mt-20 sm:mt-24">
-            <div data-section-reveal>
-              <SectionHeader
-                index="01"
-                label="SELECTED WORK"
-                title="Learn More About My Work"
-                aside={
+            <div className="mx-auto max-w-6xl px-6">
+              <div data-section-reveal>
+                <SectionHeader
+                  index="01"
+                  label="SELECTED WORK"
+                  title="Learn More About My Work"
+                  aside={
+                    workTab === "personal"
+                      ? "Tools and side builds made for my own routines."
+                      : "Shipped bets across Lowe's, Byju's, HealthQ, and Tynker."
+                  }
+                />
+              </div>
+
+              <div className="mb-6 flex items-center justify-start">
+                <div
+                  role="tablist"
+                  aria-label="Project type"
+                  className="inline-flex border border-hairline bg-surface/80 p-1 backdrop-blur-sm"
+                >
+                  {(
+                    [
+                      { id: "work", label: "Work" },
+                      { id: "personal", label: "Personal" },
+                    ] as const
+                  ).map((tab) => {
+                    const isActive = workTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        data-sound-select="tick"
+                        data-sound-volume="0.5"
+                        onClick={() => handleWorkTabChange(tab.id)}
+                        className={`cursor-pointer px-4 py-1.5 font-mono text-xs tracking-widest uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
+                          isActive
+                            ? "bg-signal font-medium text-canvas"
+                            : "text-ink-secondary hover:text-ink-primary"
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="mx-auto max-w-[88rem] px-6">
+              <WorkShowcase
+                key={workTab}
+                studies={
                   workTab === "personal"
-                    ? "Tools and side builds made for my own workflows."
-                    : "Shipped bets across Lowe's, Byju's, HealthQ, and Tynker."
+                    ? PERSONAL_CASE_STUDIES
+                    : FLAGSHIP_CASE_STUDIES
                 }
               />
             </div>
+          </section>
 
-            <div className="mb-6 flex items-center justify-start">
-              <div
-                role="tablist"
-                aria-label="Project type"
-                className="inline-flex border border-hairline bg-surface/80 p-1 backdrop-blur-sm"
-              >
-                {(
-                  [
-                    { id: "work", label: "Work" },
-                    { id: "personal", label: "Personal" },
-                  ] as const
-                ).map((tab) => {
-                  const isActive = workTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      data-sound-select="tick"
-                      data-sound-volume="0.5"
-                      onClick={() => handleWorkTabChange(tab.id)}
-                      className={`cursor-pointer px-4 py-1.5 font-mono text-xs tracking-widest uppercase transition-colors ${
-                        isActive
-                          ? "bg-ink-primary text-canvas"
-                          : "text-ink-secondary hover:text-ink-primary"
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
+          <div className="mx-auto max-w-6xl px-6">
+            <section id="experience" className="mt-16 scroll-mt-20 sm:mt-24">
+              <div data-section-reveal>
+                <SectionHeader
+                  index="02"
+                  label="CAREER CONSOLE"
+                  title="Experience & Credentials"
+                  aside="10+ years across retail systems, EdTech, and growth."
+                />
               </div>
-            </div>
+              <CareerTimeline events={CAREER_TIMELINE_EVENTS} />
+            </section>
 
-            <WorkShowcase
-              key={workTab}
-              studies={
-                workTab === "personal"
-                  ? PERSONAL_CASE_STUDIES
-                  : FLAGSHIP_CASE_STUDIES
-              }
-            />
-          </section>
-
-          <section id="experience" className="mt-16 scroll-mt-20 sm:mt-24">
-            <div data-section-reveal>
-              <SectionHeader
-                index="02"
-                label="CAREER CONSOLE"
-                title="Experience & Credentials"
-                aside="10+ years across retail systems, EdTech, and growth."
-              />
-            </div>
-            <CareerTimeline events={CAREER_TIMELINE_EVENTS} />
-          </section>
-
-          <section
-            id="contact"
-            data-section-reveal
-            className="mt-16 pb-10 sm:mt-24"
-          >
-            <div className="border border-hairline bg-surface/80 p-8 backdrop-blur-sm sm:p-12">
-              <p className="font-mono text-xs tracking-widest text-signal uppercase">
-                [03 {"//"} NEXT STEP]
-              </p>
-              <h2 className="mt-3 max-w-2xl font-display text-4xl leading-none tracking-wide text-ink-primary sm:text-6xl">
-                Let&apos;s talk shop.
-              </h2>
-              <p className="mt-3 max-w-md font-serif text-lg italic text-ink-secondary">
-                {SITE_META.location} · {SITE_META.phone}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <ActionLink
-                  href={`mailto:${SITE_META.email}`}
-                  variant="primary"
-                >
-                  Email {SITE_META.email}
-                  <ArrowUpRight className="h-4 w-4" />
-                </ActionLink>
-                <CopyEmailButton email={SITE_META.email} />
+            <section
+              id="contact"
+              data-section-reveal
+              className="mt-16 pb-10 sm:mt-24"
+            >
+              <div className="border border-hairline bg-surface/80 p-8 backdrop-blur-sm sm:p-12">
+                <p className="font-mono text-xs tracking-widest text-signal uppercase">
+                  [03 {"//"} NEXT STEP]
+                </p>
+                <h2 className="mt-3 max-w-2xl font-display text-4xl leading-none tracking-wide text-ink-primary sm:text-6xl">
+                  Let&apos;s talk shop.
+                </h2>
+                <p className="mt-3 max-w-md font-serif text-lg italic text-ink-secondary">
+                  {SITE_META.location} · {SITE_META.phone}
+                </p>
+                <div className="mt-8 flex flex-wrap gap-4">
+                  <ActionLink
+                    href={`mailto:${SITE_META.email}`}
+                    variant="primary"
+                  >
+                    Email {SITE_META.email}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </ActionLink>
+                  <CopyEmailButton email={SITE_META.email} />
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+          </div>
         </div>
       </main>
 
       <SiteFooter />
-      <StyleToggle />
     </div>
   );
 }

@@ -1,18 +1,18 @@
 import type { CaseStudy } from "./types";
 
 export const healthqRehabMarketingSetupStudy: CaseStudy = {
-  index: "03",
+  index: "04",
   slug: "healthq-rehab-marketing-setup",
   category: "Marketing",
   tags: ["Marketing", "SEO & Content", "Zero Ad Spend"],
-  eyebrow: "HealthQ Rehab · Consulting Marketing Head · May – Dec 2023",
+  eyebrow: "HealthQ Rehab · Head of Marketing · May – Dec 2023",
   title: "35% organic traffic and 5+ monthly patients",
-  hook: "Replaced disconnected social accounts with a 4-track organic pipeline bringing 5+ new clinic patients monthly at zero ad spend.",
+  hook: "Built a 4-track organic pipeline bringing 5+ monthly clinic patients at zero ad spend.",
   heroMetric: "+35%",
   heroMetricLabel: "Organic traffic",
   job: {
     company: "HealthQ Rehab",
-    role: "Consulting Marketing Head",
+    role: "Head of Marketing",
     period: "May – Dec 2023 · Bangalore",
   },
   metrics: [
@@ -23,35 +23,35 @@ export const healthqRehabMarketingSetupStudy: CaseStudy = {
   tldrBeats: [
     {
       beat: "01 // ROLE & TIMEFRAME",
-      title: "Consulting Marketing Head · 5 months (May–Dec 2023)",
+      title: "Head of Marketing · 5 months (May – Dec 2023)",
       status: "verified",
       content:
-        "Led content creation, video editing, design, and customer success across a 5-month organic pipeline build within May–Dec 2023.",
-      tldr: "Consulting Marketing Head · 5 months (May–Dec 2023). Directly led content creation, video editing, design, and customer success.",
+        "Head of Marketing for a 5-month build (May – Dec 2023). Led content, video editing, design, and customer success.",
+      tldr: "Head of Marketing for a 5-month build (May – Dec 2023). Led content, video editing, design, and customer success.",
     },
     {
       beat: "02 // PROBLEM",
       title: "No pipeline from niche neuro-rehab content to leads",
       status: "verified",
       content:
-        "Existing social channels had no structured pipeline to turn niche neurological physiotherapy content into leads.",
-      tldr: "Existing social channels had no structured pipeline to turn niche neurological physiotherapy content into leads, website visitors left after 1 minute, and paid ads exceeded budget capacity.",
+        "Disconnected social accounts generated no steady patient leads. Visitors bounced after 1 minute, and paid ads exceeded clinic budget.",
+      tldr: "Disconnected social accounts generated no steady patient leads. Visitors bounced after 1 minute, and paid ads exceeded clinic budget.",
     },
     {
       beat: "03 // DECISION",
       title: "Rejected paid ads; built a four-track organic pipeline",
       status: "verified",
       content:
-        "Rejected paid ads and boosts; built a four-track organic pipeline across search-optimized blogs, in-house YouTube videos, organic social, and local health camps/conferences.",
-      tldr: "Rejected paid ads and boosts; built a four-track organic pipeline across search-optimized blogs (using therapist templates + AI rewriting prompts to ship 4–5 1,000-word posts/week), in-house YouTube videos, organic social, and local health camps/conferences.",
+        "Rejected paid ads. Built four organic tracks: template-driven search blogs (4–5/week), in-house YouTube videos, organic social, and local camps.",
+      tldr: "Rejected paid ads. Built four organic tracks: template-driven search blogs (4–5/week), in-house YouTube videos, organic social, and local camps.",
     },
     {
       beat: "04 // RESULT",
       title: "35% organic traffic growth, 5+ monthly patients, zero ad spend",
       status: "verified",
       content:
-        "35% organic traffic growth, 1 → 4 min average time on page, 15%+ monthly social growth, and 5+ new customers/month from social.",
-      tldr: "35% organic traffic growth (baseline unavailable), 1 → 4 min average time on page, 15%+ monthly social growth (baseline unavailable), 5+ new customers/month from social, 30–40 leads/camp, and 500+ YouTube views in 48h with zero ad spend.",
+        "Lifted organic traffic 35% and time on page 1 → 4 min (baselines unavailable). Added 5+ monthly social patients, 30–40 camp leads, and 500+ 48h YouTube views at zero ad spend.",
+      tldr: "Lifted organic traffic 35% and time on page 1 → 4 min (baselines unavailable). Added 5+ monthly social patients, 30–40 camp leads, and 500+ 48h YouTube views at zero ad spend.",
     },
   ],
   beats: [
@@ -59,7 +59,7 @@ export const healthqRehabMarketingSetupStudy: CaseStudy = {
       beat: "01 // BEFORE-STATE & STAKES",
       title: "Niche medical expertise had no pipeline to convert visitors",
       status: "verified",
-      tldr: "Consulting Marketing Head · 5 months (May–Dec 2023). Existing social channels had no structured pipeline to turn niche neurological physiotherapy content into leads, website visitors left after 1 minute, and paid ads exceeded budget capacity.",
+      tldr: "Head of Marketing for a 5-month build (May – Dec 2023). Disconnected social accounts lacked a lead funnel, visitors left after 1 minute, and paid ads exceeded clinic budget.",
       content:
         "HealthQ Rehab already ran social accounts for palsy care, speech therapy, and Dynamic Movement Intervention (DMI), yet lacked a working pipeline to turn clinical expertise into patient bookings.",
       blocks: [
@@ -67,7 +67,7 @@ export const healthqRehabMarketingSetupStudy: CaseStudy = {
           type: "prose",
           paragraphs: [
             "Website visitors stayed an average of one minute and left without an inquiry path. Paid search ads and Instagram post boosts exceeded available clinic budget capacity.",
-            "As Consulting Marketing Head, I directly led content creation, video editing, design, and customer success over a five-month organic pipeline build within May – Dec 2023.",
+            "As Head of Marketing, I directly led content creation, video editing, design, and customer success over a five-month organic pipeline build within May – Dec 2023.",
           ],
         },
         {

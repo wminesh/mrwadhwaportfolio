@@ -1,12 +1,12 @@
 import type { CaseStudy } from "./types";
 
 export const strongMeStudy: CaseStudy = {
-  index: "LAB",
+  index: "LAB 02",
   slug: "strongme",
   category: "Product",
   tags: ["Personal Lab", "Local-First", "PWA", "React 19", "Supabase"],
   eyebrow: "Personal Lab · Local-First Workout PWA",
-  title: "StrongMe (Iron & Signal)",
+  title: "StrongMe — Local-First Workout PWA",
   hook: "Mobile-first, local-first PWA for pre-gym body-part recovery planning, mid-set logging, and optional Supabase cloud sync.",
   heroMetric: "332 Exercises",
   heroMetricLabel: "14 muscle regions",
@@ -25,7 +25,7 @@ export const strongMeStudy: CaseStudy = {
       beat: "01 // SUMMARY",
       title: "Body-part planning and mid-set logging in one PWA",
       status: "verified",
-      tldr: "Built StrongMe (Iron & Signal) with React 19, TypeScript, Vite 6, Tailwind CSS v4, and Supabase to plan which body parts to train before entering the gym and log sets on the floor with zero sign-in required.",
+      tldr: "Built StrongMe with React 19, TypeScript, Vite 6, Tailwind v4, and Supabase. Plan body-part splits and log sets offline with zero sign-in.",
       content:
         "StrongMe is a mobile-first, local-first strength-training PWA. Its interactive Body Map drives pre-gym planning across 14 muscle regions, while optional Supabase cloud sync and hosting let the app be shared with more users.",
       blocks: [
@@ -66,13 +66,13 @@ export const strongMeStudy: CaseStudy = {
       beat: "02 // THE FRICTION",
       title: "Pre-gym recovery planning and floor logging lived apart",
       status: "verified",
-      tldr: "Figuring out which muscle groups were recovered before entering the gym and tracking sets mid-workout felt fragmented without one fast, local-first flow.",
+      tldr: "Checking muscle recovery before the gym and logging sets mid-workout lived apart. Without one local-first flow, sessions slowed down.",
       content:
         "A major part of my pre-gym routine was checking which muscle groups were recovered and ready to train before walking onto the floor. Without one local-first tool connecting that planning step to live set logging, preparing and tracking sessions felt slow.",
       blocks: [
         {
           type: "media-grid",
-          heading: "Body Map Planning -> Active Session",
+          heading: "Body Map Planning → Active Session",
           columns: 2,
           items: [
             {
@@ -101,7 +101,7 @@ export const strongMeStudy: CaseStudy = {
       beat: "03 // TRADE-OFF",
       title: "Local-first storage by default with optional Supabase sync",
       status: "verified",
-      tldr: "Built on localStorage so planning, routines, and history work immediately without an account, then layered optional Supabase auth and manual cloud sync for multi-user sharing.",
+      tldr: "Defaulted to localStorage so routines and history work without an account. Added optional Supabase auth and manual cloud sync for sharing.",
       content:
         "I built the app on localStorage so body-part planning, routines, and workout history work immediately without an account. To make it shareable with more users, I added optional Supabase authentication, manual cloud sync, and hosting rather than gating the app behind a login wall.",
       blocks: [
@@ -143,7 +143,7 @@ export const strongMeStudy: CaseStudy = {
       beat: "04 // OUTPUT",
       title: "332 exercises, mini-bar session control, and workout history",
       status: "verified",
-      tldr: "Body-part recovery planning, routine selection, 332 built-in exercises, and a minimized active mini-bar now live in one hosted PWA.",
+      tldr: "Recovery planning across 14 muscle regions, 332 built-in exercises, and an active session mini-bar live in one hosted PWA.",
       content:
         "From Workout Home, the Body Map shows recovery across 14 muscle regions and suggests splits so you can pick or customize a routine before training, then log sets or minimize the session to a mini-bar. It works out of the box with 332 built-in exercises and syncs across sessions whenever a user enables Supabase.",
       blocks: [

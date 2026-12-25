@@ -3,19 +3,21 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import type { PersonalTool } from "@/data/tools";
+import { type CaseStudy, getCaseStudyHref } from "@/data/projects";
 import { TagPill } from "@/components/ui/TagPill";
 
 interface ToolCardProps {
-  tool: PersonalTool;
+  study: CaseStudy;
 }
 
 /**
- * Personal Lab tool card matching CaseStudyCard's full-card click behavior.
+ * Personal Lab tool card derived directly from PERSONAL_CASE_STUDIES
+ * so titles, hooks, tags, and routes stay in sync with the homepage and briefs.
  */
-export function ToolCard({ tool }: ToolCardProps) {
+export function ToolCard({ study }: ToolCardProps) {
   const cardRef = useRef<HTMLAnchorElement>(null);
-  const href = tool.briefHref ?? tool.liveUrl ?? tool.repoUrl ?? "#";
+  const href = getCaseStudyHref(study);
+  const stackTags = study.tags.filter((tag) => tag !== "Personal Lab");
 
   const handlePointerMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
     const el = cardRef.current;
@@ -37,30 +39,30 @@ export function ToolCard({ tool }: ToolCardProps) {
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 92, 40, 0.12), transparent 65%)",
+            "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--accent-signal-dim), transparent 65%)",
         }}
       />
 
       <div className="relative z-10">
         <div className="flex items-center justify-between gap-4">
           <span className="font-mono text-xs tracking-widest text-ink-muted uppercase">
-            TOOL · {tool.eyebrow}
+            {study.eyebrow}
           </span>
           <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signal" />
         </div>
 
         <h3 className="mt-5 font-display text-3xl leading-[1.02] tracking-wide text-ink-primary transition-colors group-hover:text-signal sm:text-4xl">
-          {tool.title}
+          {study.title}
         </h3>
 
         <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-secondary">
-          {tool.tagline}
+          {study.hook}
         </p>
       </div>
 
       <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-3 pt-4">
         <div className="flex flex-wrap gap-2">
-          {tool.stack.slice(0, 3).map((tech) => (
+          {stackTags.slice(0, 3).map((tech) => (
             <TagPill key={tech} variant="default">
               {tech}
             </TagPill>

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { CaseStudyBeat } from "@/data/portfolio";
-import { TagPill } from "@/components/ui/TagPill";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { CaseStudyBlockRenderer } from "@/components/work/CaseStudyBlockRenderer";
 
 export type CaseStudyReadingMode = "tldr" | "full";
@@ -12,10 +12,8 @@ interface CaseStudySpineClientProps {
   mode?: CaseStudyReadingMode;
 }
 
-const TLDR_PLACEHOLDER_COPY =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.";
-
 const DEFAULT_HEADER_HEIGHT_PX = 61;
+const STEPPER_HEIGHT_OFFSET_PX = 64;
 const CURSOR_PILL_GAP_PX = 24;
 const VIEWPORT_EDGE_MARGIN_PX = 8;
 const FLIPPED_PILL_OFFSET_PX = 12;
@@ -24,19 +22,25 @@ const slugifyBeat = (beat: string) =>
   beat.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 /**
- * Interactive 8-beat case study reader with a horizontal sticky sub-header stepper,
+ * Interactive case study reader with a horizontal sticky sub-header stepper,
  * continuous hover hitbox, top-left precision focus pointer + heading pill,
- * and full-width 12-column hybrid beat cards.
+ * and full-width beat cards.
  */
 export function CaseStudySpineClient({
   beats,
   mode = "tldr",
 }: CaseStudySpineClientProps) {
-  const steps = beats.map((beat, idx) => ({
-    ...beat,
-    id: slugifyBeat(beat.beat),
-    num: String(idx + 1).padStart(2, "0"),
-  }));
+  const { scrollToElement } = useSmoothScroll();
+
+  const steps = useMemo(
+    () =>
+      beats.map((beat, idx) => ({
+        ...beat,
+        id: slugifyBeat(beat.beat),
+        num: String(idx + 1).padStart(2, "0"),
+      })),
+    [beats]
+  );
 
   const [activeId, setActiveId] = useState<string>(() => steps[0]?.id ?? "");
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -62,10 +66,10 @@ export function CaseStudySpineClient({
   }, []);
 
   useEffect(() => {
-    const ids = beats.map((b) => slugifyBeat(b.beat));
-    setActiveId((prev) => (ids.includes(prev) ? prev : (ids[0] ?? "")));
-    const elements = ids
-      .map((id) => document.getElementById(id))
+    if (mode !== "full") return;
+
+    const elements = steps
+      .map((step) => document.getElementById(step.id))
       .filter((el): el is HTMLElement => el !== null);
 
     if (elements.length === 0) return;
@@ -82,7 +86,7 @@ export function CaseStudySpineClient({
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [beats]);
+  }, [steps, mode]);
 
   const syncCursorPosition = (clientX: number, clientY: number) => {
     const rootEl = cursorRootRef.current;
@@ -102,40 +106,34 @@ export function CaseStudySpineClient({
 
   const handleStepClick = (id: string) => {
     setActiveId(id);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.history.replaceState(null, "", `#${id}`);
+    const offset = -(headerOffset + STEPPER_HEIGHT_OFFSET_PX);
+    if (!scrollToElement(id, offset)) {
+      const target = document.getElementById(id);
+      target?.scrollIntoView({ behavior: "auto", block: "start" });
     }
+    window.history.replaceState(null, "", `#${id}`);
   };
+
+  const resolvedActiveId = steps.some((step) => step.id === activeId)
+    ? activeId
+    : (steps[0]?.id ?? "");
 
   const activeIndex = Math.max(
     0,
-    steps.findIndex((step) => step.id === activeId)
+    steps.findIndex((step) => step.id === resolvedActiveId)
   );
   const hoveredStep = hoveredIdx !== null ? steps[hoveredIdx] : null;
 
   if (mode === "tldr") {
-    const hasPlaceholder = steps.some(
-      (step) => step.status !== "verified" && !step.tldr
-    );
-    const tldrParagraphs = steps
-      .filter((step) => step.tldr || step.status === "verified")
-      .map((step) => step.tldr ?? step.content);
+    const tldrParagraphs = steps.map((step) => step.tldr ?? step.content);
 
     return (
       <div className="mt-8">
         <article className="border border-hairline bg-surface p-7">
-          {hasPlaceholder ? (
-            <div className="mb-4 flex justify-end">
-              <TagPill variant="muted">Lorem Ipsum Placeholder</TagPill>
-            </div>
-          ) : null}
           <ul className="max-w-prose list-disc space-y-3 pl-5 text-base leading-relaxed text-ink-secondary marker:text-signal">
             {tldrParagraphs.map((paragraph, idx) => (
               <li key={idx}>{paragraph}</li>
             ))}
-            {hasPlaceholder ? <li>{TLDR_PLACEHOLDER_COPY}</li> : null}
           </ul>
         </article>
       </div>
@@ -144,6 +142,42 @@ export function CaseStudySpineClient({
 
   return (
     <div className="mt-8">
+      {/* Compact mobile section stepper */}
+      <nav
+        aria-label="Case study sections"
+        style={{ top: `${headerOffset}px` }}
+        className="sticky z-20 -mx-6 overflow-x-auto border-b border-hairline bg-canvas/95 px-6 py-2.5 backdrop-blur-md sm:hidden"
+      >
+        <ol className="flex w-max items-center gap-1.5">
+          {steps.map((step, idx) => {
+            const isActive = idx === activeIndex;
+            const isPast = idx < activeIndex;
+            return (
+              <li key={`mobile-${step.id}`}>
+                <button
+                  type="button"
+                  aria-label={`Jump to section ${step.num}: ${step.title}`}
+                  aria-current={isActive ? "step" : undefined}
+                  data-sound-select="tick"
+                  data-sound-volume="0.45"
+                  onClick={() => handleStepClick(step.id)}
+                  className={`cursor-pointer border px-2.5 py-1 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
+                    isActive
+                      ? "border-signal bg-signal font-semibold text-canvas"
+                      : isPast
+                        ? "border-signal/60 bg-surface text-signal"
+                        : "border-hairline bg-surface text-ink-secondary"
+                  }`}
+                >
+                  {step.num}
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+
+      {/* Desktop horizontal stepper with precision cursor pill */}
       <nav
         aria-label="Case study sections"
         style={{ top: `${headerOffset}px` }}
@@ -172,6 +206,8 @@ export function CaseStudySpineClient({
                   type="button"
                   aria-label={`Jump to section ${step.num}: ${step.title}`}
                   aria-current={isActive ? "step" : undefined}
+                  data-sound-select="tick"
+                  data-sound-volume="0.45"
                   onPointerEnter={(e) => {
                     if (e.pointerType === "touch") return;
                     setHoveredIdx(idx);
@@ -180,7 +216,7 @@ export function CaseStudySpineClient({
                     );
                   }}
                   onClick={() => handleStepClick(step.id)}
-                  className="group flex w-full items-center py-3.5 text-left focus-visible:outline-none"
+                  className="group flex w-full items-center py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   {!isFirst ? (
                     <span
@@ -266,9 +302,6 @@ export function CaseStudySpineClient({
               <span className="font-mono text-xs tracking-widest text-signal uppercase">
                 {step.beat}
               </span>
-              {step.status !== "verified" ? (
-                <TagPill variant="muted">Lorem Ipsum Placeholder</TagPill>
-              ) : null}
             </div>
             <h2 className="font-display text-3xl tracking-wide text-ink-primary">
               {step.title}

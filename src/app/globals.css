@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --site-header-height: 57px;
   --bg-canvas: #090a0c;
   --bg-surface: #111318;
   --bg-surface-hover: #171a21;
@@ -75,12 +76,6 @@ html[data-style="halftone"] .min-h-screen.bg-canvas {
 html[data-style="halftone"] [data-brand-link]:hover [data-brand-pixel],
 html[data-style="halftone"] [data-brand-link]:focus-visible [data-brand-pixel] {
   opacity: 1;
-}
-
-html[data-style="halftone"] [data-proof-cell]:hover a,
-html[data-style="halftone"] [data-proof-cell]:focus-within a {
-  background-image: radial-gradient(#d8d8cf 1px, transparent 1px);
-  background-size: 8px 8px;
 }
 
 @keyframes amoeba-wobble {

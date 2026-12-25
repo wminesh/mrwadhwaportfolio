@@ -1,7 +1,7 @@
 import type { CaseStudy } from "./types";
 
 export const waltzStudy: CaseStudy = {
-  index: "LAB",
+  index: "LAB 01",
   slug: "waltz",
   liveUrl: "https://wminesh.github.io/Waltz/",
   liveLabel: "Visit Waltz",
@@ -9,7 +9,7 @@ export const waltzStudy: CaseStudy = {
   category: "Product",
   tags: ["Personal Lab", "Local-First", "SQLite", "Next.js"],
   eyebrow: "Personal Lab · Local-First PM Workspace",
-  title: "Waltz — Local-first PM Second Brain",
+  title: "Waltz — Local-First PM Second Brain",
   hook: "Built a local-first workspace in Next.js, TypeScript, and SQLite linking projects, meetings, decisions, tasks, and stakeholders.",
   heroMetric: "6 Entities",
   heroMetricLabel: "Local SQLite graph",
@@ -28,7 +28,7 @@ export const waltzStudy: CaseStudy = {
       beat: "01 // SUMMARY",
       title: "One local database for daily PM context",
       status: "verified",
-      tldr: "Built Waltz with Next.js, React, TypeScript, Tailwind CSS, and SQLite so projects, meetings, decisions, tasks, and stakeholders stay linked in one local view with zero cloud lock-in.",
+      tldr: "Built Waltz with Next.js, TypeScript, and SQLite. Projects, meetings, decisions, tasks, and stakeholders stay linked locally with zero cloud lock-in.",
       content:
         "PM context usually splits across separate notes, docs, and trackers. Waltz keeps every entity in one local SQLite database, opening into a Daily Command view with Quick Capture (Inbox Note, Meeting Notes, Structured JSON), 7-day snoozable Needs Attention blockers, Open Tasks, and Inbox Triage.",
       blocks: [
@@ -70,7 +70,7 @@ export const waltzStudy: CaseStudy = {
       beat: "02 // THE FRICTION",
       title: "Scattered tools broke continuity between meetings and decisions",
       status: "verified",
-      tldr: "Decisions made in meetings, quick-note action items, and stakeholder context lived in disconnected apps, making 1:1 prep a manual scavenger hunt.",
+      tldr: "Decisions, action items, and stakeholder context lived in separate apps. Prepping for a 1:1 became a manual scavenger hunt.",
       content:
         "Without shared links between notes, tasks, and people, preparing for a 1:1 or checking why a decision was made meant piecing together fragments from memory.",
       blocks: [
@@ -101,7 +101,7 @@ export const waltzStudy: CaseStudy = {
       beat: "03 // TRADE-OFF",
       title: "Linked local entities beat freeform cloud notes",
       status: "verified",
-      tldr: "Chose a structured SQLite entity model with [[Wiki Links]] over freeform cloud note apps, trading cloud sync for instant speed, privacy, and JSON portability.",
+      tldr: "Chose a structured SQLite graph with [[Wiki Links]] over freeform cloud notes. Traded cloud sync for speed, privacy, and JSON portability.",
       content:
         "Generic note apps make linking decisions back to stakeholders manual. A structured SQLite schema with [[Wiki Links]] attaches every meeting, decision, and task to its project automatically, while JSON export/import keeps data portable without a cloud backend.",
       blocks: [
@@ -152,7 +152,7 @@ export const waltzStudy: CaseStudy = {
       beat: "04 // OUTPUT & REPO",
       title: "One-click 1:1 prep and a traceable Knowledge Graph",
       status: "verified",
-      tldr: "Opening any stakeholder's 1:1 Prep drawer surfaces open tasks, pending decisions, meeting blockers, and mentions in one click, backed by a live Knowledge Graph.",
+      tldr: "Any stakeholder's 1:1 Prep drawer pulls open tasks, pending decisions, blockers, and mentions in one click, backed by a live Knowledge Graph.",
       content:
         "Opening Sarah Chen's 1:1 Prep drawer pulls her open tasks, pending decisions (Adopt WorkOS for SAML & SCIM), recent blockers, and mentions automatically. The Knowledge Graph and Roadmap Matrix expose how initiatives (Self-Serve Onboarding v2, Enterprise SSO & Audit Logs) connect across stakeholders.",
       blocks: [

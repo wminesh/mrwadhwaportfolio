@@ -5,18 +5,12 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
   CAREER_TIMELINE_EVENTS,
-  type EducationItem,
-  type ExperienceItem,
   type TimelineMajorEvent,
 } from "@/data/portfolio";
-import { useSvgFollowScroll } from "@/components/ui/SvgFollowScroll";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 interface CareerTimelineProps {
   events?: TimelineMajorEvent[];
-  roles?: ExperienceItem[];
-  education?: EducationItem[];
-  social?: { org: string; detail: string }[];
 }
 
 /**
@@ -27,12 +21,6 @@ interface CareerTimelineProps {
 export function CareerTimeline({
   events = CAREER_TIMELINE_EVENTS,
 }: CareerTimelineProps) {
-  const {
-    setStrokeHighlight,
-    pulseStroke,
-    getBeaconClientY,
-    subscribeBeaconY,
-  } = useSvgFollowScroll();
   const trackRef = useRef<HTMLDivElement>(null);
   const spineRef = useRef<HTMLDivElement>(null);
   const beamRef = useRef<HTMLDivElement>(null);
@@ -87,21 +75,21 @@ export function CareerTimeline({
           const r = row.getBoundingClientRect();
           const rowClientY = r.top + r.height * 0.5;
           const reached = cometClientY >= rowClientY - 8;
-          const wasReached = row.dataset.reached === "true";
-          if (reached !== wasReached) {
-            row.dataset.reached = reached ? "true" : "false";
-            if (reached) {
-              pulseStroke();
-            }
-          }
+          row.dataset.reached = reached ? "true" : "false";
         });
       };
 
-      const syncToBeaconOrViewport = (beaconClientY?: number | null) => {
+      const syncToViewport = () => {
         const spineRect = spine.getBoundingClientRect();
         const height = Math.max(spineRect.height, 1);
-        const resolvedY =
-          beaconClientY ?? getBeaconClientY() ?? window.innerHeight * 0.55;
+        const docEl = document.documentElement;
+        const nearPageBottom =
+          window.scrollY + window.innerHeight >= docEl.scrollHeight - 48;
+        if (nearPageBottom && spineRect.bottom <= window.innerHeight + 48) {
+          syncAtProgress(1);
+          return;
+        }
+        const resolvedY = window.innerHeight * 0.55;
         const progress = (resolvedY - spineRect.top) / height;
         syncAtProgress(progress);
       };
@@ -111,11 +99,7 @@ export function CareerTimeline({
         return;
       }
 
-      syncToBeaconOrViewport();
-
-      const unsubscribeBeacon = subscribeBeaconY((clientY) => {
-        syncToBeaconOrViewport(clientY);
-      });
+      syncToViewport();
 
       const trigger = ScrollTrigger.create({
         trigger: track,
@@ -124,29 +108,23 @@ export function CareerTimeline({
         scrub: true,
         invalidateOnRefresh: true,
         onUpdate: () => {
-          syncToBeaconOrViewport();
+          syncToViewport();
         },
       });
 
       const onResize = () => {
-        syncToBeaconOrViewport();
+        syncToViewport();
       };
       window.addEventListener("resize", onResize);
 
       return () => {
-        unsubscribeBeacon();
         window.removeEventListener("resize", onResize);
         trigger.kill();
       };
     },
     {
       scope: trackRef,
-      dependencies: [
-        events.length,
-        getBeaconClientY,
-        pulseStroke,
-        subscribeBeaconY,
-      ],
+      dependencies: [events.length],
     }
   );
 
@@ -211,11 +189,7 @@ export function CareerTimeline({
 
               {/* 1-Column Summary Card on the Right */}
               <div className="lg:col-span-9">
-                <div
-                  onPointerEnter={() => setStrokeHighlight(true)}
-                  onPointerLeave={() => setStrokeHighlight(false)}
-                  className="border border-hairline bg-surface/85 p-5 backdrop-blur-sm transition-colors duration-200 group-data-[reached=true]/major:border-hairline hover:border-signal/60 sm:p-6"
-                >
+                <div className="border border-hairline bg-surface/85 p-5 backdrop-blur-sm transition-colors duration-200 group-data-[reached=true]/major:border-hairline hover:border-signal/60 sm:p-6">
                   <p className="font-mono text-lg font-medium tracking-tight tabular-nums text-signal sm:text-xl">
                     {major.headlineMetrics}
                   </p>
@@ -249,7 +223,7 @@ export function CareerTimeline({
                       </div>
 
                       {minor.detail ? (
-                        <p className="max-h-0 overflow-hidden text-xs leading-relaxed text-ink-secondary opacity-0 transition-all duration-250 group-hover/minor:mt-2 group-hover/minor:max-h-24 group-hover/minor:opacity-100 group-focus-within/minor:mt-2 group-focus-within/minor:max-h-24 group-focus-within/minor:opacity-100">
+                        <p className="max-h-0 overflow-hidden text-xs leading-relaxed text-ink-secondary opacity-0 transition-all duration-250 group-hover/minor:mt-2 group-hover/minor:max-h-24 group-hover/minor:opacity-100 group-focus-within/minor:mt-2 group-focus-within/minor:max-h-24 group-focus-within/minor:opacity-100 [@media(hover:none)]:mt-2 [@media(hover:none)]:max-h-40 [@media(hover:none)]:opacity-100">
                           {minor.detail}
                         </p>
                       ) : null}
@@ -261,8 +235,6 @@ export function CareerTimeline({
                       key={minor.id}
                       data-minor-event
                       data-reached="false"
-                      onPointerEnter={() => setStrokeHighlight(true)}
-                      onPointerLeave={() => setStrokeHighlight(false)}
                       className="group/minor relative grid grid-cols-1 items-center gap-2 pl-10 transition-all duration-300 ease-out data-[reached=false]:pointer-events-none data-[reached=false]:-translate-x-2 data-[reached=false]:opacity-0 data-[reached=true]:pointer-events-auto data-[reached=true]:translate-x-0 data-[reached=true]:opacity-100 sm:pl-12 lg:grid-cols-12 lg:gap-6"
                     >
                       {/* Minor Spine Tick + Dot (only visible once reached) */}

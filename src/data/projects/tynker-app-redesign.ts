@@ -1,11 +1,11 @@
 import type { CaseStudy } from "./types";
 
 export const tynkerAppRedesignStudy: CaseStudy = {
-  index: "05",
+  index: "06",
   slug: "tynker-app-redesign",
   category: "Product",
   tags: ["Product", "Curriculum Localization", "Whitehat Jr. Upsell"],
-  eyebrow: "Byju's · Tynker · Senior PM · 2022–2023",
+  eyebrow: "Byju's · Tynker · Senior PM · 2022 – 2023",
   title: "10% WHJr upsell, 5% Tynker completion lift",
   hook: "Localized US Tynker modules with Byju's videos and quizzes, lifting completion 5% and unlocking a 10% WHJr upsell.",
   heroMetric: "10%",
@@ -16,7 +16,7 @@ export const tynkerAppRedesignStudy: CaseStudy = {
     period: "Jul 2020 – Apr 2023 · Bangalore",
   },
   metrics: [
-    { label: "10% WHJr Upsell", scope: "2022–2023 · SALES" },
+    { label: "10% WHJr Upsell", scope: "2022 – 2023 · SALES" },
     { label: "+5% Completion", scope: "TYNKER VIDEO" },
     { label: "10,000+ Leads", scope: "HOOKS & ADS" },
   ],
@@ -26,32 +26,32 @@ export const tynkerAppRedesignStudy: CaseStudy = {
       title: "Live 1:1 classes stalled price-sensitive coding leads",
       status: "verified",
       content:
-        "Whitehat Jr. sales reps lost coding leads to a price and commitment barrier on teacher-led 1:1 classes, while US-built Tynker modules lacked Indian localization.",
-      tldr: "Whitehat Jr. sales reps lost coding leads to a price and commitment barrier on teacher-led 1:1 classes, while US-built Tynker modules lacked Indian localization and video scaffolding.",
+        "Whitehat Jr. reps lost price-sensitive coding leads on live 1:1 classes. US Tynker modules lacked Indian localization and video guidance.",
+      tldr: "Whitehat Jr. reps lost price-sensitive coding leads on live 1:1 classes. US Tynker modules lacked Indian localization and video guidance.",
     },
     {
       beat: "02 // DECISION",
       title: "Localized Tynker with videos and slotted it into WHJr",
       status: "verified",
       content:
-        "Added Byju's-style teaching videos and quizzes to Tynker, packaged it as self-paced scaffolding for WHJr, and launched free hooks.",
-      tldr: "Added Byju's-style teaching videos and quizzes to Tynker learning journeys, packaged localized modules as self-paced scaffolding for Whitehat Jr., and fed the funnel with Byju's Coding Cup and Minecraft Xcel Masterclass.",
+        "Added Byju's videos and quizzes to Tynker as self-paced Whitehat Jr. scaffolding. Fed demand via Coding Cup and Minecraft Masterclass.",
+      tldr: "Added Byju's videos and quizzes to Tynker as self-paced Whitehat Jr. scaffolding. Fed demand via Coding Cup and Minecraft Masterclass.",
     },
     {
       beat: "03 // OUTCOME",
       title: "10% WHJr upsell, 5% completion lift, 10,000+ leads",
       status: "verified",
       content:
-        "10% Whitehat Jr. upsell rate, +5% Tynker course completion, 10,000+ leads, and up to 70,000 Minecraft Xcel Masterclass views.",
-      tldr: "Lifted Tynker course completion by 5% via added videos, unlocked a 10% Whitehat Jr. upsell rate using Tynker as scaffolding (2022–2023; sample withheld), and generated 10,000+ leads plus up to 70,000 Minecraft Masterclass views.",
+        "Videos lifted Tynker completion 5% and unlocked a 10% Whitehat Jr. upsell (2022 – 2023; sample withheld). Free hooks added 10,000+ leads and up to 70,000 Minecraft views.",
+      tldr: "Videos lifted Tynker completion 5% and unlocked a 10% Whitehat Jr. upsell (2022 – 2023; sample withheld). Free hooks added 10,000+ leads and up to 70,000 Minecraft views.",
     },
     {
       beat: "04 // TAKEAWAY",
       title: "Validate sales conversion before heavy video production",
       status: "verified",
       content:
-        "Test sales-kit demos on a small rep cohort before producing new video modules, and link free hooks directly to the self-paced demo.",
-      tldr: "Next time: validate sales-kit demos on a small rep cohort before producing full video/quiz modules, and bridge free hooks like Coding Cup directly to the paid Tynker demo.",
+        "Next time: test sales-kit demos on a small rep cohort before heavy video production. Link free hooks straight to the paid demo.",
+      tldr: "Next time: test sales-kit demos on a small rep cohort before heavy video production. Link free hooks straight to the paid demo.",
     },
   ],
   beats: [
@@ -190,11 +190,11 @@ export const tynkerAppRedesignStudy: CaseStudy = {
       status: "verified",
       tldr: "Videos lifted Tynker completion 5%, the Tynker scaffolding drove a 10% WHJr upsell, and hooks added 10,000+ leads.",
       content:
-        "Adding videos to Tynker learning journeys increased course completion by 5%, while using Tynker as scaffolding for Whitehat Jr. unlocked a 10% upsell rate (2022–2023 internal sales figures).",
+        "Adding videos to Tynker learning journeys increased course completion by 5%, while using Tynker as scaffolding for Whitehat Jr. unlocked a 10% upsell rate (2022 – 2023 internal sales figures).",
       blocks: [
         {
           type: "math",
-          heading: "Verified Outcomes (2022–2023)",
+          heading: "Verified Outcomes (2022 – 2023)",
           lines: [
             {
               key: "Whitehat Jr. upsell rate",
@@ -211,7 +211,7 @@ export const tynkerAppRedesignStudy: CaseStudy = {
             {
               key: "Performance campaign leads",
               value: "10,000+",
-              note: "Internal campaign analytics across 2022–2023",
+              note: "Internal campaign analytics across 2022 – 2023",
             },
             {
               key: "Minecraft Xcel Masterclass",

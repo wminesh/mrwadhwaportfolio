@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import { BlobTransitionProvider } from "@/components/providers/BlobTransitionProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { StyleToggle } from "@/components/ui/StyleToggle";
 import "./globals.css";
 
 const bebasNeue = Bebas_Neue({
@@ -62,7 +63,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full bg-canvas text-ink-primary selection:bg-signal selection:text-canvas">
         <SmoothScrollProvider>
-          <BlobTransitionProvider>{children}</BlobTransitionProvider>
+          <BlobTransitionProvider>
+            {children}
+            <StyleToggle />
+          </BlobTransitionProvider>
         </SmoothScrollProvider>
       </body>
     </html>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { SITE_META } from "@/data/portfolio";
 
 /**
@@ -18,15 +17,11 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-wrap items-center gap-6 font-mono text-xs uppercase">
-          <Link
-            href="/projects"
-            className="text-ink-secondary transition-colors hover:text-signal"
-          >
-            [Projects]
-          </Link>
           <a
             href={`mailto:${SITE_META.email}`}
-            className="text-signal transition-opacity hover:opacity-80"
+            data-sound-select="tick"
+            data-sound-volume="0.5"
+            className="text-signal transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             {SITE_META.email}
           </a>

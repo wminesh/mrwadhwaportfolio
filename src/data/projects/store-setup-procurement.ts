@@ -5,7 +5,7 @@ export const storeSetupProcurementStudy: CaseStudy = {
   slug: "store-setup-procurement",
   category: "Enterprise Ops",
   tags: ["Enterprise Ops", "Store-Type Templates", "Hardware Planning"],
-  eyebrow: "Lowe's India · Senior PM · 2024–Present",
+  eyebrow: "Lowe's India · Senior PM · 2024 – Present",
   title: "20% faster store-setup procurement cycles",
   hook: "Replaced manual spreadsheet planning with standardized store-type templates, senior-engineer overrides, and Excel compatibility.",
   heroMetric: "-20%",
@@ -26,24 +26,24 @@ export const storeSetupProcurementStudy: CaseStudy = {
       title: "Planning every store from scratch delayed procurement",
       status: "verified",
       content:
-        "Engineers built equipment lists from spreadsheets or memory for each store, creating errors, rework, and approval delays.",
-      tldr: "Engineers manually built store-setup equipment lists from spreadsheets or memory, causing errors, rework, and back-and-forth approval delays before procurement could start.",
+        "Engineers built store-setup equipment lists from spreadsheets or memory. Errors and rework stalled approvals before procurement could start.",
+      tldr: "Engineers built store-setup equipment lists from spreadsheets or memory. Errors and rework stalled approvals before procurement could start.",
     },
     {
       beat: "02 // TEMPLATES + OVERRIDES",
       title: "Standardized store templates with senior-engineer overrides",
       status: "verified",
       content:
-        "Paired standardized store-type templates across power, network, and related categories with senior-engineer overrides and Excel compatibility.",
-      tldr: "Built an internal hardware-planning product (discovery to launch) pairing standardized store-type templates across power, network, and related categories with senior-engineer overrides and Excel compatibility.",
+        "Led discovery to launch of an internal hardware planner. Paired store-type templates with senior-engineer overrides and Excel compatibility.",
+      tldr: "Led discovery to launch of an internal hardware planner. Paired store-type templates with senior-engineer overrides and Excel compatibility.",
     },
     {
       beat: "03 // PILOT OUTCOME (-20%)",
       title: "20% faster procurement cycles across pilot rollouts",
       status: "verified",
       content:
-        "Engineers selected a store type, reviewed predetermined hardware, and validated the build in one flow, cutting procurement cycles 20% in pilots.",
-      tldr: "Engineers selected a store type, reviewed predetermined hardware, and validated the plan in one interface, cutting store-setup procurement cycles by 20% across pilot rollouts (baseline figures and screens withheld, confidential).",
+        "Engineers picked a store type and validated predetermined hardware in one flow. Pilot rollouts cut procurement cycles 20% (baselines confidential).",
+      tldr: "Engineers picked a store type and validated predetermined hardware in one flow. Pilot rollouts cut procurement cycles 20% (baselines confidential).",
     },
   ],
   beats: [
@@ -140,7 +140,7 @@ export const storeSetupProcurementStudy: CaseStudy = {
           type: "prose",
           paragraphs: [
             "Two design traps threatened adoption: locking engineers into rigid templates that could not handle store-specific site exceptions, or replacing their existing Excel templates outright and breaking how teams already worked.",
-            "Standard templates gave teams a reliable default across power, network, and related categories, while senior-engineer overrides handled real-world store exceptions and Excel compatibility kept existing workflows intact.",
+            "Standard templates gave teams a reliable default across power, network, and related categories, while senior-engineer overrides handled real-world store exceptions and Excel compatibility kept existing team sheets intact.",
           ],
         },
         {
@@ -155,12 +155,12 @@ export const storeSetupProcurementStudy: CaseStudy = {
             [
               "Replace Excel outright",
               "Force teams off existing Excel templates immediately",
-              "Rejected: disrupted established engineering workflows and risked low adoption.",
+              "Rejected: disrupted how engineering teams already worked and risked low adoption.",
             ],
             [
               "Templates + overrides + Excel",
               "Standard store-type defaults with senior overrides and Excel compatibility",
-              "Shipped: enforced hardware standards without breaking existing workflows.",
+              "Shipped: enforced hardware standards without breaking existing team sheets.",
             ],
           ],
         },

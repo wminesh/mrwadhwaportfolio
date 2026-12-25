@@ -328,7 +328,7 @@ export function AboutMeSection({
       {/* Sticky stage for motion-safe; static flow for prefers-reduced-motion */}
       <div
         ref={stageRef}
-        className="relative flex w-full items-center overflow-hidden motion-safe:sticky motion-safe:top-[57px] motion-safe:h-[calc(100vh-57px)] motion-reduce:py-16"
+        className="relative flex w-full items-center overflow-hidden motion-safe:sticky motion-safe:top-[var(--site-header-height)] motion-safe:h-[calc(100vh-var(--site-header-height))] motion-reduce:py-16"
       >
         {/* Faint dot-grid background */}
         <div

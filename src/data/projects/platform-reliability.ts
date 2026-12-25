@@ -1,13 +1,13 @@
 import type { CaseStudy } from "./types";
 
 export const platformReliabilityStudy: CaseStudy = {
-  index: "04",
+  index: "05",
   slug: "platform-reliability",
   category: "Enterprise Ops",
   tags: ["Enterprise Ops", "99.99% Reliability", "SRE & Observability"],
-  eyebrow: "Lowe's India · Senior Product Manager · 2024–Present",
-  title: "Unified six-pillar reliability ecosystem held platforms at 99.99%",
-  hook: "Connected Grafana, Istio, and internal remediation tools across six reliability pillars to maintain 99.99% enterprise platform reliability.",
+  eyebrow: "Lowe's India · Senior Product Manager · 2024 – Present",
+  title: "99.99% reliability through a six-pillar platform ecosystem",
+  hook: "Connected Grafana, Istio, and internal remediation tools across six reliability pillars to hold 99.99% reliability.",
   heroMetric: "99.99%",
   heroMetricLabel: "Platform reliability",
   job: {
@@ -16,9 +16,9 @@ export const platformReliabilityStudy: CaseStudy = {
     period: "Sep 2024 – Present · Bangalore",
   },
   metrics: [
-    { label: "99.99% Platform Reliability" },
-    { label: "Six-Pillar Lifecycle" },
-    { label: "Grafana · Istio · Internal Tools" },
+    { label: "99.99% Platform Reliability", scope: "ENTERPRISE" },
+    { label: "Six-Pillar Lifecycle", scope: "SRE TO AUTOMATE" },
+    { label: "Grafana · Istio · Internal Tools", scope: "STACK" },
   ],
   tldrBeats: [
     {
@@ -26,47 +26,48 @@ export const platformReliabilityStudy: CaseStudy = {
       title: "Six reliability pillars united into one ecosystem",
       status: "verified",
       content:
-        "United SRE-led, Protect, Detect, Recover, Learn, and Automate using Grafana, Istio, and internal remediation tools to hold enterprise platforms at 99.99% reliability.",
-      tldr: "Product strategy and cross-team prioritization united six reliability pillars—SRE-led, Protect, Detect, Recover, Learn, and Automate—connecting Grafana, Istio, and internal remediation tools to maintain 99.99% enterprise platform reliability.",
+        "United SRE-led, Protect, Detect, Recover, Learn, and Automate into one ecosystem holding 99.99% enterprise reliability.",
+      tldr: "United SRE-led, Protect, Detect, Recover, Learn, and Automate into one ecosystem holding 99.99% enterprise reliability.",
     },
     {
       beat: "02 // FRAGMENTED TRIAGE",
       title: "Diverse stacks on fragmented tools stalled live triage",
       status: "verified",
       content:
-        "Teams resisted reliability fixes amid competing feature work, disconnected tools slowed outage triage, and unclosed post-mortems let failures recur.",
-      tldr: "Connected enterprise applications ran on distinct stacks and fragmented tools. Engineers hesitated to prioritize reliability gaps alongside feature commitments, live outages stalled during investigation, and unclosed post-mortems let failures recur.",
+        "Distinct stacks ran on disconnected tools. Outage triage stalled, feature pressure blocked fixes, and unclosed post-mortems recurred.",
+      tldr: "Distinct stacks ran on disconnected tools. Outage triage stalled, feature pressure blocked fixes, and unclosed post-mortems recurred.",
     },
     {
       beat: "03 // LIFECYCLE OVER POINT TOOLS",
       title: "Connected six-pillar lifecycle over isolated point tools",
       status: "verified",
       content:
-        "Chose scalable standards, error-budget and capacity-backed prioritization, and closed-loop action tracking over isolated dashboards.",
-      tldr: "Rejected isolated point tools and unranked reliability tickets. Sequenced fixes via error budgets, incident recurrence, and team capacity, and wired triage into a corrective action tracker, criticality matrix, and escalation workflow.",
+        "Rejected isolated dashboards and unranked tickets. Sequenced fixes by error budgets, incident recurrence, and team capacity.",
+      tldr: "Rejected isolated dashboards and unranked tickets. Sequenced fixes by error budgets, incident recurrence, and team capacity.",
     },
     {
       beat: "04 // 99.99% AT SCALE",
       title: "Grafana, Istio, and internal tools held reliability at 99.99%",
       status: "verified",
       content:
-        "Delivered SRE-led onboarding, early anomaly detection, and closed-loop triage, maintaining 99.99% enterprise platform reliability.",
-      tldr: "Gave diverse applications consistent SRE-led onboarding, early anomaly detection, and closed-loop triage—maintaining 99.99% platform reliability (before/after MTTR baselines and scorecard adoption rates unavailable).",
+        "Paired Grafana, Istio, and internal tools for shared onboarding, early detection, and closed-loop triage. Platforms held 99.99% reliability (MTTR baselines unavailable).",
+      tldr: "Paired Grafana, Istio, and internal tools for shared onboarding, early detection, and closed-loop triage. Platforms held 99.99% reliability (MTTR baselines unavailable).",
     },
   ],
   beats: [
     {
       beat: "01 // SIX-PILLAR ECOSYSTEM",
-      title: "A six-pillar reliability ecosystem held enterprise platforms at 99.99% reliability",
+      title:
+        "A six-pillar reliability ecosystem held enterprise platforms at 99.99% reliability",
       status: "verified",
       content:
-        "Product direction and cross-team prioritization united six reliability pillars—SRE-led, Protect, Detect, Recover, Learn, and Automate—into one connected ecosystem across enterprise applications.",
+        "Product direction and cross-team prioritization united six reliability pillars into one connected ecosystem across enterprise applications.",
       blocks: [
         {
           type: "prose",
           paragraphs: [
             "Rather than treating onboarding, monitoring, alerting, and incident queues as independent utilities, every capability was structured as a handoff across six reliability pillars: SRE-led, Protect, Detect, Recover, Learn, and Automate.",
-            "Replacing disconnected team tools with shared application onboarding, early anomaly detection, standardized incident triage, and tracked corrective actions kept enterprise platform reliability at 99.99%. Automated order-recovery workflows under the Automate pillar are detailed separately in the Automated Order Recovery case study.",
+            "Replacing disconnected team tools with shared application onboarding, early anomaly detection, standardized incident triage, and tracked corrective actions kept enterprise platform reliability at 99.99%.",
           ],
         },
         {
@@ -79,7 +80,7 @@ export const platformReliabilityStudy: CaseStudy = {
               title: "SRE-led",
               goal: "Establish consistent application onboarding, standard monitoring setup, and enterprise-wide coverage before incidents occur.",
               capabilities: [
-                "SRE-led application onboarding workflows",
+                "SRE-led application onboarding routines",
                 "Standard monitoring setup and instrumentation",
                 "Enterprise-wide coverage tracking",
               ],
@@ -122,7 +123,7 @@ export const platformReliabilityStudy: CaseStudy = {
               goal: "Turn root-cause analyses into permanent fixes instead of repeating the same post-mortems.",
               capabilities: [
                 "Corrective action tracker tied to incident reviews",
-                "Escalation workflows for overdue remediation",
+                "Escalation paths for overdue remediation",
                 "Criticality matrices to rank engineering follow-through",
               ],
             },
@@ -132,8 +133,8 @@ export const platformReliabilityStudy: CaseStudy = {
               title: "Automate",
               goal: "Replace repetitive operational checks and manual recovery steps with dependable automation.",
               capabilities: [
-                "Workflow automation for recurring operational tasks",
-                "Self-healing recovery routines (see Automated Order Recovery)",
+                "Automated checks for recurring operational tasks",
+                "Self-healing recovery routines",
               ],
             },
           ],
@@ -142,16 +143,17 @@ export const platformReliabilityStudy: CaseStudy = {
     },
     {
       beat: "02 // FRAGMENTED TRIAGE",
-      title: "Accommodating diverse systems onto shared tools without disrupting delivery",
+      title:
+        "Accommodating diverse systems onto shared tools without disrupting delivery",
       status: "verified",
       content:
-        "Enterprise applications ran on distinct stacks and operational habits, making it hard to move diverse systems onto shared tools while aligning engineers on fixing application vulnerabilities.",
+        "Enterprise applications ran on distinct stacks and operational habits, making it hard to move diverse systems onto shared tools while aligning engineers on fixing vulnerabilities.",
       blocks: [
         {
           type: "prose",
           paragraphs: [
-            "Connected enterprise applications ran on distinct stacks and different operational habits, making it hard to move diverse systems onto a single set of non-fragmented tools. Teams had to carefully identify which standards and capabilities could scale across applications without disrupting delivery goals.",
-            "At the same time, driving adoption required sensitive stakeholder alignment—convincing engineering teams that their applications carried reliability vulnerabilities and needed fixes, even when teams had competing feature commitments. Meanwhile, disconnected tools left live outages stalling during investigation, unclosed post-mortems allowed failures to recur, and leadership lacked a consolidated view of application health.",
+            "Connected enterprise applications ran on distinct stacks and different operational habits, making it hard to move diverse systems onto one shared toolset. Teams had to identify which standards and capabilities could work across applications without disrupting delivery goals.",
+            "Driving adoption also required sensitive stakeholder alignment: convincing engineering teams that their applications carried reliability vulnerabilities and needed fixes, even alongside competing feature commitments. Meanwhile, disconnected tools stalled live outage investigation, unclosed post-mortems let failures recur, and leadership lacked a consolidated view of application health.",
           ],
         },
         {
@@ -168,9 +170,9 @@ export const platformReliabilityStudy: CaseStudy = {
           },
           right: {
             badge: "After",
-            title: "Scalable Six-Pillar Ecosystem",
+            title: "Shared Six-Pillar Ecosystem",
             points: [
-              "Scalable shared standards across diverse enterprise applications.",
+              "Consistent shared standards across diverse enterprise applications.",
               "Evidence-backed alignment with engineering teams on application gaps.",
               "Guided anomaly detection and standardized incident triage.",
               "Closed-loop remediation and consolidated scorecard visibility.",
@@ -181,16 +183,17 @@ export const platformReliabilityStudy: CaseStudy = {
     },
     {
       beat: "03 // LIFECYCLE OVER POINT TOOLS",
-      title: "Connecting a scalable six-pillar lifecycle instead of shipping point tools",
+      title:
+        "Connecting a shared six-pillar lifecycle instead of shipping point tools",
       status: "verified",
       content:
-        "Capabilities were organized around a scalable six-pillar lifecycle backed by error budgets, capacity sequencing, and tracked post-incident follow-through.",
+        "Capabilities were organized around a shared six-pillar lifecycle backed by error budgets, capacity sequencing, and tracked post-incident follow-through.",
       blocks: [
         {
           type: "prose",
           paragraphs: [
-            "Adding isolated monitoring widgets or forcing rigid, one-size-fits-all rules across diverse systems would have failed—leaving teams with another dashboard to ignore or disrupted delivery. Equally, treating every reliability ticket the same ignored engineering capacity, while stopping at post-mortem write-ups left the same failures recurring.",
-            "Instead, capabilities were organized around a six-pillar lifecycle, focusing on practices that could scale across systems without disrupting delivery.",
+            "Adding isolated monitoring widgets or forcing rigid, one-size-fits-all rules across diverse systems would have failed: teams would ignore another dashboard or face disrupted delivery. Treating every reliability ticket equally ignored engineering capacity, while stopping at post-mortem write-ups left the same failures recurring.",
+            "Instead, capabilities were organized around a six-pillar lifecycle, focusing on shared standards that worked across systems without disrupting delivery.",
           ],
         },
         {
@@ -200,7 +203,7 @@ export const platformReliabilityStudy: CaseStudy = {
             [
               "Tooling scope",
               "Isolated point tools and rigid one-size-fits-all rules",
-              "Connected six-pillar lifecycle with scalable standards across diverse systems.",
+              "Connected six-pillar lifecycle with shared standards across diverse systems.",
             ],
             [
               "Prioritization",
@@ -210,7 +213,7 @@ export const platformReliabilityStudy: CaseStudy = {
             [
               "Post-incident",
               "Stop after root-cause documentation",
-              "Wire incident triage into a corrective action tracker, criticality matrix, and escalation workflow.",
+              "Wire incident triage into a corrective action tracker, criticality matrix, and escalation path.",
             ],
           ],
         },
@@ -218,7 +221,8 @@ export const platformReliabilityStudy: CaseStudy = {
     },
     {
       beat: "04 // 99.99% AT SCALE",
-      title: "Grafana, Istio, and internal tooling kept enterprise reliability at 99.99%",
+      title:
+        "Grafana, Istio, and internal tooling kept enterprise reliability at 99.99%",
       status: "verified",
       content:
         "Connecting Grafana, Istio, and internally built remediation tools across the six-pillar ecosystem maintained 99.99% enterprise platform reliability.",
@@ -226,7 +230,7 @@ export const platformReliabilityStudy: CaseStudy = {
         {
           type: "prose",
           paragraphs: [
-            "Connecting open-source Grafana (monitoring) and Istio (traceability) with internally built remediation tools gave diverse enterprise applications a scalable reliability backbone without disrupting delivery. Teams gained consistent SRE-led onboarding, early anomaly detection and observability assistants for faster diagnosis, and standardized incident triage wired into scorecards, corrective action trackers, and escalation paths to stop recurring issues.",
+            "Connecting open-source Grafana (monitoring) and Istio (traceability) with internally built remediation tools gave diverse enterprise applications a consistent reliability backbone without disrupting delivery. Teams gained shared SRE-led onboarding, early anomaly detection and observability assistants for faster diagnosis, and standardized incident triage wired into scorecards, corrective action trackers, and escalation paths to stop recurring issues.",
             "Across the ecosystem, enterprise platforms maintained 99.99% reliability (qualitative improvements in triage speed and diagnosis clarity; specific before-and-after MTTR baselines and scorecard adoption rates unavailable).",
           ],
         },

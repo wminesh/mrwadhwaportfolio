@@ -14,6 +14,7 @@ import {
   type CaseStudy,
   getAdjacentCaseStudies,
   getCaseStudyHref,
+  isPersonalCaseStudy,
 } from "@/data/projects";
 
 interface CaseStudyPageShellProps {
@@ -45,6 +46,9 @@ export function CaseStudyPageShell({ study }: CaseStudyPageShellProps) {
     return () => window.removeEventListener("resize", updateThumb);
   }, [isFull]);
 
+  const isPersonal = isPersonalCaseStudy(study.slug);
+  const backHref = isPersonal ? "/?tab=personal#work" : "/#work";
+  const backLabel = isPersonal ? "Back to Personal Lab" : "Back to Selected Work";
   const { prevStudy, nextStudy } = getAdjacentCaseStudies(study.slug);
   const displayedBeats =
     !isFull && study.tldrBeats?.length ? study.tldrBeats : study.beats;
@@ -55,11 +59,13 @@ export function CaseStudyPageShell({ study }: CaseStudyPageShellProps) {
 
       <main className="mx-auto max-w-5xl px-6 py-16">
         <Link
-          href="/#work"
-          className="inline-flex items-center gap-2 font-mono text-xs tracking-wider text-ink-secondary uppercase transition-colors hover:text-signal"
+          href={backHref}
+          data-sound-select="tick"
+          data-sound-volume="0.5"
+          className="inline-flex items-center gap-2 font-mono text-xs tracking-wider text-ink-secondary uppercase transition-colors hover:text-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to Selected Work
+          {backLabel}
         </Link>
 
         <header className="mt-8 border-b border-hairline pb-10">
@@ -76,6 +82,8 @@ export function CaseStudyPageShell({ study }: CaseStudyPageShellProps) {
                   href={study.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-sound-press="click"
+                  data-sound-volume="0.5"
                   className="inline-flex items-center gap-2 border border-signal bg-signal px-4 py-2 font-mono text-xs font-medium tracking-wider text-canvas uppercase transition-colors hover:bg-signal/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   {study.liveLabel ?? "Visit Website"}
@@ -87,6 +95,8 @@ export function CaseStudyPageShell({ study }: CaseStudyPageShellProps) {
                   href={study.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-sound-press="click"
+                  data-sound-volume="0.5"
                   className="inline-flex items-center gap-2 border border-hairline bg-surface px-4 py-2 font-mono text-xs tracking-wider text-ink-secondary uppercase transition-colors hover:border-signal/60 hover:text-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   GitHub Repo
@@ -113,6 +123,8 @@ export function CaseStudyPageShell({ study }: CaseStudyPageShellProps) {
               role="switch"
               aria-checked={isFull}
               aria-label="Toggle reading mode between TLDR and Read It All"
+              data-sound-press="click"
+              data-sound-volume="0.5"
               onClick={() =>
                 setMode((prev) => (prev === "tldr" ? "full" : "tldr"))
               }
@@ -169,7 +181,7 @@ export function CaseStudyPageShell({ study }: CaseStudyPageShellProps) {
           {prevStudy ? (
             <Link
               href={getCaseStudyHref(prevStudy)}
-              className="group border-r border-b border-hairline bg-surface p-6 transition-colors hover:bg-surface-hover"
+              className="group border-r border-b border-hairline bg-surface p-6 transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-signal"
             >
               <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted uppercase">
                 <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
@@ -186,7 +198,7 @@ export function CaseStudyPageShell({ study }: CaseStudyPageShellProps) {
           {nextStudy ? (
             <Link
               href={getCaseStudyHref(nextStudy)}
-              className="group border-r border-b border-hairline bg-surface p-6 text-left transition-colors hover:bg-surface-hover sm:text-right"
+              className="group border-r border-b border-hairline bg-surface p-6 text-left transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-signal sm:text-right"
             >
               <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted uppercase">
                 Next [{nextStudy.index}]

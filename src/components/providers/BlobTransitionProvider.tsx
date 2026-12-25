@@ -9,6 +9,7 @@ import {
   useRef,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { stripBasePath } from "@/lib/paths";
 import { bind, play } from "@/lib/sound";
 
 interface Point {
@@ -249,6 +250,8 @@ export function BlobTransitionProvider({ children }: { children: ReactNode }) {
 
   // Intercept any anchor link pointing to a /work/* project detail page
   useEffect(() => {
+    const st = stateRef.current;
+
     const onDocClick = (e: MouseEvent) => {
       if (
         e.defaultPrevented ||
@@ -263,7 +266,11 @@ export function BlobTransitionProvider({ children }: { children: ReactNode }) {
 
       const targetEl = e.target as HTMLElement | null;
       const anchor = targetEl?.closest("a[href]") as HTMLAnchorElement | null;
-      if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) {
+      if (
+        !anchor ||
+        anchor.target === "_blank" ||
+        anchor.hasAttribute("download")
+      ) {
         return;
       }
 
@@ -274,15 +281,16 @@ export function BlobTransitionProvider({ children }: { children: ReactNode }) {
         return;
       }
 
+      const internalPathname = stripBasePath(url.pathname);
       if (
         url.origin !== window.location.origin ||
-        !url.pathname.startsWith("/work/")
+        !internalPathname.startsWith("/work/")
       ) {
         return;
       }
 
-      const nextPath = `${url.pathname}${url.search}${url.hash}`;
-      const currentPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      const nextPath = `${internalPathname}${url.search}${url.hash}`;
+      const currentPath = `${stripBasePath(window.location.pathname)}${window.location.search}${window.location.hash}`;
       if (nextPath === currentPath) return;
 
       e.preventDefault();
@@ -292,7 +300,6 @@ export function BlobTransitionProvider({ children }: { children: ReactNode }) {
     document.addEventListener("click", onDocClick);
     return () => {
       document.removeEventListener("click", onDocClick);
-      const st = stateRef.current;
       if (st.rafId) window.cancelAnimationFrame(st.rafId);
       if (st.fallbackTimer) window.clearTimeout(st.fallbackTimer);
     };
