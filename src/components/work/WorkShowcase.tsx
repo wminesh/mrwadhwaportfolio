@@ -730,7 +730,7 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
               const prevProgress = lastScrollProgressRef.current;
               lastScrollProgressRef.current = self.progress;
 
-              if (prevProgress === null || dragRef.current || count === 0) {
+              if (prevProgress === null || dragRef.current || count <= 1) {
                 return;
               }
 
@@ -813,6 +813,7 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
         role="list"
         aria-label="Selected project cards"
         onPointerDown={(e) => {
+          if (count <= 1) return;
           if (scrollSettleTimerRef.current) {
             window.clearTimeout(scrollSettleTimerRef.current);
             scrollSettleTimerRef.current = 0;
@@ -829,7 +830,11 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
           WebkitMaskImage: EDGE_FEATHER_MASK,
         }}
         className={`relative mt-2 h-[410px] w-full touch-pan-y select-none overflow-x-clip py-6 sm:h-[440px] ${
-          isDragging ? "cursor-grabbing" : "cursor-grab"
+          count > 1
+            ? isDragging
+              ? "cursor-grabbing"
+              : "cursor-grab"
+            : ""
         }`}
       >
         {studies.map((study, index) => (
@@ -848,30 +853,32 @@ export function WorkShowcase({ studies }: WorkShowcaseProps) {
       </div>
 
       {/* Scalable Project Indicator Dots (No Arrow Buttons) */}
-      <div
-        className="mt-2 flex items-center justify-center gap-1.5"
-        role="tablist"
-        aria-label="Jump to project"
-      >
-        {studies.map((study, index) => {
-          const isCurrent = index === activeIndex;
-          return (
-            <button
-              key={study.slug}
-              type="button"
-              role="tab"
-              aria-selected={isCurrent}
-              aria-label={`Select ${study.title}`}
-              onClick={() => stepToIndex(index)}
-              className={`h-1.5 cursor-pointer transition-all duration-200 ${
-                isCurrent
-                  ? "w-7 bg-signal"
-                  : "w-3 bg-hairline hover:bg-ink-muted"
-              }`}
-            />
-          );
-        })}
-      </div>
+      {count > 1 ? (
+        <div
+          className="mt-2 flex items-center justify-center gap-1.5"
+          role="tablist"
+          aria-label="Jump to project"
+        >
+          {studies.map((study, index) => {
+            const isCurrent = index === activeIndex;
+            return (
+              <button
+                key={study.slug}
+                type="button"
+                role="tab"
+                aria-selected={isCurrent}
+                aria-label={`Select ${study.title}`}
+                onClick={() => stepToIndex(index)}
+                className={`h-1.5 cursor-pointer transition-all duration-200 ${
+                  isCurrent
+                    ? "w-7 bg-signal"
+                    : "w-3 bg-hairline hover:bg-ink-muted"
+                }`}
+              />
+            );
+          })}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { AboutMeSection } from "@/components/about/AboutMeSection";
 import { HeroTextInversionOverlay } from "@/components/canvas/HeroTextInversionOverlay";
@@ -15,11 +15,33 @@ import { WorkShowcase } from "@/components/work/WorkShowcase";
 import {
   CAREER_TIMELINE_EVENTS,
   FLAGSHIP_CASE_STUDIES,
+  PERSONAL_CASE_STUDIES,
   SITE_META,
 } from "@/data/portfolio";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 const HEADLINE_WORDS = SITE_META.heroHeadline.split(" ");
+const WORK_TAB_EVENT = "work-tab-change";
+
+function readWorkTab(): "work" | "personal" {
+  if (typeof window === "undefined") return "work";
+  return new URLSearchParams(window.location.search).get("tab") === "personal"
+    ? "personal"
+    : "work";
+}
+
+function subscribeWorkTab(callback: () => void): () => void {
+  window.addEventListener("popstate", callback);
+  window.addEventListener(WORK_TAB_EVENT, callback);
+  return () => {
+    window.removeEventListener("popstate", callback);
+    window.removeEventListener(WORK_TAB_EVENT, callback);
+  };
+}
+
+function getServerWorkTab(): "work" | "personal" {
+  return "work";
+}
 
 export default function Home() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -31,6 +53,26 @@ export default function Home() {
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const heroScrollProgressRef = useRef(0);
   const [navVisible, setNavVisible] = useState(false);
+  const workTab = useSyncExternalStore(
+    subscribeWorkTab,
+    readWorkTab,
+    getServerWorkTab
+  );
+
+  const handleWorkTabChange = (nextTab: "work" | "personal") => {
+    const url = new URL(window.location.href);
+    if (nextTab === "personal") {
+      url.searchParams.set("tab", "personal");
+    } else {
+      url.searchParams.delete("tab");
+    }
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`
+    );
+    window.dispatchEvent(new Event(WORK_TAB_EVENT));
+  };
 
   useGSAP(
     () => {
@@ -218,10 +260,57 @@ export default function Home() {
                 index="01"
                 label="SELECTED WORK"
                 title="Learn More About My Work"
-                aside="Shipped bets across Lowe's, Byju's, HealthQ, and Tynker."
+                aside={
+                  workTab === "personal"
+                    ? "Tools and side builds made for my own workflows."
+                    : "Shipped bets across Lowe's, Byju's, HealthQ, and Tynker."
+                }
               />
             </div>
-            <WorkShowcase studies={FLAGSHIP_CASE_STUDIES} />
+
+            <div className="mb-6 flex items-center justify-start">
+              <div
+                role="tablist"
+                aria-label="Project type"
+                className="inline-flex border border-hairline bg-surface/80 p-1 backdrop-blur-sm"
+              >
+                {(
+                  [
+                    { id: "work", label: "Work" },
+                    { id: "personal", label: "Personal" },
+                  ] as const
+                ).map((tab) => {
+                  const isActive = workTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      data-sound-select="tick"
+                      data-sound-volume="0.5"
+                      onClick={() => handleWorkTabChange(tab.id)}
+                      className={`cursor-pointer px-4 py-1.5 font-mono text-xs tracking-widest uppercase transition-colors ${
+                        isActive
+                          ? "bg-ink-primary text-canvas"
+                          : "text-ink-secondary hover:text-ink-primary"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <WorkShowcase
+              key={workTab}
+              studies={
+                workTab === "personal"
+                  ? PERSONAL_CASE_STUDIES
+                  : FLAGSHIP_CASE_STUDIES
+              }
+            />
           </section>
 
           <section id="experience" className="mt-16 scroll-mt-20 sm:mt-24">

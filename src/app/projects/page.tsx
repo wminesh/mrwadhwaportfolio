@@ -38,7 +38,7 @@ export default function ProjectsPage() {
           <SectionHeader
             label="PERSONAL LAB"
             title="Personal Lab"
-            aside="Tools built for my own workflows. Open the repo or preview the UI."
+            aside="Tools built for my own workflows. Read the brief or launch the live app."
           />
 
           <div className="grid grid-cols-1 border-t border-l border-hairline md:grid-cols-2">

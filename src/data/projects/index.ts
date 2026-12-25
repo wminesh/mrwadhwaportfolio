@@ -4,6 +4,7 @@ import { xcelCtaButtonTestStudy } from "./xcel-cta-button-test";
 import { healthqRehabMarketingSetupStudy } from "./healthq-rehab-marketing-setup";
 import { platformReliabilityStudy } from "./platform-reliability";
 import { tynkerAppRedesignStudy } from "./tynker-app-redesign";
+import { waltzStudy } from "./waltz";
 import type { CaseStudy } from "./types";
 
 export * from "./types";
@@ -14,6 +15,7 @@ export {
   healthqRehabMarketingSetupStudy,
   platformReliabilityStudy,
   tynkerAppRedesignStudy,
+  waltzStudy,
 };
 
 export const FLAGSHIP_CASE_STUDIES: CaseStudy[] = [
@@ -23,6 +25,8 @@ export const FLAGSHIP_CASE_STUDIES: CaseStudy[] = [
   platformReliabilityStudy,
   tynkerAppRedesignStudy,
 ];
+
+export const PERSONAL_CASE_STUDIES: CaseStudy[] = [waltzStudy];
 
 export const ALL_CASE_STUDIES: CaseStudy[] = [
   storeSetupProcurementStudy,
