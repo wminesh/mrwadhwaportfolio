@@ -7,6 +7,7 @@ import { tynkerAppRedesignStudy } from "./tynker-app-redesign";
 import { waltzStudy } from "./waltz";
 import { strongMeStudy } from "./strongme";
 import { tradePixelStudy } from "./trade-pixel";
+import { sherpaStudy } from "./sherpa";
 import type { CaseStudy } from "./types";
 
 export * from "./types";
@@ -20,6 +21,7 @@ export {
   waltzStudy,
   strongMeStudy,
   tradePixelStudy,
+  sherpaStudy,
 };
 
 export const FLAGSHIP_CASE_STUDIES: CaseStudy[] = [
@@ -34,6 +36,7 @@ export const PERSONAL_CASE_STUDIES: CaseStudy[] = [
   waltzStudy,
   strongMeStudy,
   tradePixelStudy,
+  sherpaStudy,
 ];
 
 export const ALL_CASE_STUDIES: CaseStudy[] = [
