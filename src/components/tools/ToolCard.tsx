@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  FileText,
   Images,
   X,
 } from "lucide-react";
@@ -151,6 +153,16 @@ export function ToolCard({ tool }: ToolCardProps) {
                 GitHub
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
+            ) : null}
+
+            {tool.briefHref ? (
+              <Link
+                href={tool.briefHref}
+                className="inline-flex items-center gap-1.5 border border-hairline bg-surface px-3 py-1.5 font-mono text-[11px] tracking-wider text-ink-secondary uppercase transition-colors hover:border-signal/60 hover:text-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                Read Brief
+              </Link>
             ) : null}
           </div>
 

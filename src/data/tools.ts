@@ -15,6 +15,7 @@ export interface PersonalTool {
   stack: string[];
   repoUrl: string;
   liveUrl?: string;
+  briefHref?: string;
   screenshots: PersonalToolScreenshot[];
 }
 
@@ -27,6 +28,7 @@ export const PERSONAL_TOOLS: PersonalTool[] = [
       "Local-first PM second brain linking projects, meetings, decisions, tasks, and stakeholders in SQLite.",
     stack: ["Next.js", "React", "TypeScript", "SQLite"],
     repoUrl: "https://github.com/wminesh/Waltz",
+    briefHref: "/work/waltz",
     screenshots: [
       {
         src: "/tools/waltz/home-daily-command.png",
